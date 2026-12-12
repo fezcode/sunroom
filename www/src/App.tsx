@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { blockItems, components, demoFor } from './catalog';
-import { Header, Search } from './docs/layout';
+import { Header, Search, sidebarState } from './docs/layout';
 import {
   BlockPage,
   BlocksIndexPage,
@@ -20,15 +20,26 @@ function readRoute() {
 
 function useHashRoute() {
   const [route, setRoute] = React.useState(readRoute);
+  const focusMain = React.useRef(false);
   React.useEffect(() => {
     const on = () => {
+      // A click in the docs sidebar keeps focus there (the shell puts it back on the new
+      // page's link); anything else moves focus to the page, for screen readers.
+      const fromSidebar = Boolean(document.activeElement?.closest('[data-docs-sidebar]'));
+      sidebarState.refocus = fromSidebar;
+      focusMain.current = !fromSidebar;
       setRoute(readRoute());
       window.scrollTo({ top: 0 });
-      document.getElementById('main')?.focus({ preventScroll: true });
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+  // After the new page has rendered: its <main> replaces the old one.
+  React.useEffect(() => {
+    if (!focusMain.current) return;
+    focusMain.current = false;
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [route]);
   return route;
 }
 

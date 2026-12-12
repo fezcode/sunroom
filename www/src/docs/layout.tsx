@@ -240,6 +240,36 @@ export function Toc({ sections }: { sections: [string, string][] }) {
   );
 }
 
+// Every page renders its own shell, so the sidebar is rebuilt on each navigation.
+// Its scroll position lives here, outside React, so the list stays where you left it,
+// and so does whether a sidebar link had focus (App sets it on navigation).
+export const sidebarState = { scroll: 0, refocus: false };
+
+function useSidebarScroll(current: string) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollTop = sidebarState.scroll;
+    // Arrived some other way (search, a link in the page)? Bring the current entry into view.
+    const link = el.querySelector<HTMLElement>('[aria-current="page"]');
+    if (link) {
+      const box = el.getBoundingClientRect();
+      const r = link.getBoundingClientRect();
+      if (r.top < box.top + 32) el.scrollTop += r.top - box.top - 32;
+      else if (r.bottom > box.bottom - 32) el.scrollTop += r.bottom - box.bottom + 32;
+      // Navigated from the sidebar: keep focus on the link, so Tab carries on from there.
+      if (sidebarState.refocus) link.focus({ preventScroll: true });
+    }
+    sidebarState.refocus = false;
+    sidebarState.scroll = el.scrollTop;
+  }, [current]);
+  const onScroll = React.useCallback((e: React.UIEvent<HTMLDivElement>) => {
+    sidebarState.scroll = e.currentTarget.scrollTop;
+  }, []);
+  return { ref, onScroll };
+}
+
 /** The three-column page: sidebar, content, and the table of contents. */
 export function DocsShell({
   current,
@@ -250,10 +280,11 @@ export function DocsShell({
   toc?: [string, string][];
   children: React.ReactNode;
 }) {
+  const sidebar = useSidebarScroll(current);
   return (
     <div className="mx-auto flex max-w-[1440px] gap-10 px-4 sm:px-6">
       {/* A plain wrapper: the nav inside already names this region. */}
-      <div className="sticky top-16 hidden h-[calc(100svh-4rem)] w-60 shrink-0 overflow-y-auto pt-8 lg:block">
+      <div {...sidebar} data-docs-sidebar className="sticky top-16 hidden h-[calc(100svh-4rem)] w-60 shrink-0 overflow-y-auto pt-8 lg:block">
         <SidebarNav current={current} />
       </div>
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 py-8 outline-none lg:py-10">

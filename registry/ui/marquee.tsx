@@ -76,7 +76,8 @@ function Marquee({
       data-slot="marquee"
       style={{ '--marquee-duration': `${duration}s`, ...style } as React.CSSProperties}
       className={cn(
-        'min-w-0 flex-1 overflow-hidden',
+        // The padding (cancelled by the margin) leaves room for descenders, which the mask would cut.
+        'min-w-0 flex-1 overflow-hidden -my-1 py-1',
         '[mask-image:linear-gradient(90deg,transparent,black_8%,black_86%,transparent)]',
         className,
       )}

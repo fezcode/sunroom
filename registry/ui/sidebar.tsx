@@ -321,7 +321,7 @@ function SidebarMenuButton({
       type={asChild ? undefined : (type ?? 'button')}
       className={cn(
         'flex h-11 w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-full px-3 text-left',
-        'text-[15px] leading-none font-medium whitespace-nowrap text-ink no-underline select-none',
+        'text-[15px] leading-5 font-medium whitespace-nowrap text-ink no-underline select-none',
         'transition-[background-color,color,width,padding] duration-200 ease-day hover:bg-wash',
         'disabled:pointer-events-none disabled:opacity-50',
         '[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:truncate',
@@ -402,7 +402,7 @@ function SidebarMenuSubButton({
       type={asChild ? undefined : (type ?? 'button')}
       className={cn(
         'flex h-9 w-full min-w-0 cursor-pointer items-center gap-2.5 overflow-hidden rounded-full px-3 text-left',
-        'text-[14px] leading-none whitespace-nowrap text-soft no-underline select-none',
+        'text-[14px] leading-5 whitespace-nowrap text-soft no-underline select-none',
         'transition-colors duration-200 ease-day hover:bg-wash hover:text-ink',
         'disabled:pointer-events-none disabled:opacity-50',
         '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:truncate',
