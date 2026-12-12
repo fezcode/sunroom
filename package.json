@@ -19,7 +19,7 @@
     "check": "npm run typecheck && npm run test && npm run build:registry && npm run test:registry",
     "test:docs": "node e2e/docs.mjs",
     "build:site": "node scripts/build-registry.mjs && vite build --config www/vite.config.ts && node scripts/pack-cli.mjs",
-    "publish:cli": "npm run build:site && npm publish dist/sunroom.tgz"
+    "publish:cli": "npm run build:site && npm publish ./dist/sunroom.tgz"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

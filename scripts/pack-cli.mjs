@@ -1,7 +1,6 @@
-// Packs the CLI as a tiny dependency-free npm package, dist/sunroom.tgz, so it
-// can be served next to the docs and run without publishing to npm:
-//
-//   npx https://fezcode.com/sunroom/sunroom.tgz add button
+// Packs the CLI as a tiny dependency-free npm package, dist/sunroom.tgz.
+// `npm run publish:cli` publishes it to npm as "sunroom"; the docs site also
+// serves a copy at https://fezcode.com/sunroom/sunroom.tgz.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

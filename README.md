@@ -35,14 +35,14 @@ Drops upload, planner.
 
 Docs: **https://fezcode.com/sunroom/**
 
-In a React project with Tailwind v4 set up (for Vite: `@tailwindcss/vite`). The CLI isn't on npm:
-it is one dependency-free file served by the docs site, and npx runs it from its address.
+In a React project with Tailwind v4 set up (for Vite: `@tailwindcss/vite`). The CLI is the `sunroom`
+package on npm: one dependency-free file, run with npx.
 
 ```bash
-npx https://fezcode.com/sunroom/sunroom.tgz init                     # theme, cn(), fonts; wires the theme into your CSS
-npx https://fezcode.com/sunroom/sunroom.tgz add button dialog select # each component brings its dependencies
-npx https://fezcode.com/sunroom/sunroom.tgz add --all                # every component; --blocks for the pages too
-npx https://fezcode.com/sunroom/sunroom.tgz list
+npx sunroom init                     # theme, cn(), fonts; wires the theme into your CSS
+npx sunroom add button dialog select # each component brings its dependencies
+npx sunroom add --all                # every component; --blocks for the pages too
+npx sunroom list
 ```
 
 Imports are rewritten to your `@/` alias if your tsconfig has one, otherwise to relative paths,

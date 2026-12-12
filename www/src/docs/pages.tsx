@@ -382,8 +382,8 @@ export function CliPage() {
       <PageHeader trail={[['Docs', 'docs'], ['CLI']]} title="CLI" description="Copy components and blocks into your project. It never overwrites your changes unless you ask." />
       <Section id="commands" title="Commands">
         <P>
-          The CLI isn't published to npm. It is a single file with no dependencies, served from this site, and npx runs it straight from its
-          address: <Code>npx {CLI} add button</Code>. The commands below write <Code>sunroom</Code> for short.
+          The CLI is the <Code>{CLI}</Code> package on npm, a single file with no dependencies. Run it with npx:{' '}
+          <Code>npx {CLI} add button</Code>, or install it globally. The commands below write <Code>sunroom</Code> for short.
         </P>
         {table(rows, ['Command', 'What it does'])}
       </Section>

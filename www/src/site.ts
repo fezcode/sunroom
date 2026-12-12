@@ -2,6 +2,6 @@
 // VITE_SITE_URL (e.g. a local preview).
 export const SITE = (import.meta.env.VITE_SITE_URL || 'https://fezcode.com/sunroom').replace(/\/$/, '');
 export const REGISTRY = `${SITE}/r`;
-/** The CLI, packed as a tarball on the same site: npx can run it without npm publish. */
-export const CLI = `${SITE}/sunroom.tgz`;
+/** The CLI's npm package. */
+export const CLI = 'sunroom';
 export const REPO = 'https://github.com/fezcode/sunroom';

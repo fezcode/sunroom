@@ -99,7 +99,6 @@ const MANAGERS: Record<string, (c: string) => [Pm, string][]> = {
   run: (c) => [['npm', `npx ${c}`], ['pnpm', `pnpm dlx ${c}`], ['yarn', `yarn dlx ${c}`], ['bun', `bunx --bun ${c}`]],
   install: (c) => [['npm', `npm install ${c}`], ['pnpm', `pnpm add ${c}`], ['yarn', `yarn add ${c}`], ['bun', `bun add ${c}`]],
   create: (c) => [['npm', `npm create ${c}`], ['pnpm', `pnpm create ${c}`], ['yarn', `yarn create ${c}`], ['bun', `bun create ${c}`]],
-  // The CLI runs from its tarball URL; npx and pnpm dlx both take one directly.
   sunroom: (c) => [['npm', `npx ${CLI} ${c}`], ['pnpm', `pnpm dlx ${CLI} ${c}`]],
 };
 
