@@ -58,6 +58,19 @@ With the official CLI: `npx shadcn@latest add https://fezcode.com/sunroom/r/butt
 CLI tarball, and publishes `dist/` with GitHub Pages on every push to `main`. As a project site of
 the fezcode account it is served under the account's custom domain, fezcode.com.
 
+## Releasing the CLI
+
+The CLI is published to npm as [`sunroom`](https://www.npmjs.com/package/sunroom). Components don't
+need a release: the CLI fetches them from the registry, so a push to `main` is enough. Publish only
+when `cli/` changes:
+
+1. Bump `version` in `package.json` (the CLI package takes its version from there).
+2. Run `npm run publish:cli` in your own terminal. It builds the site and the tarball, then publishes
+   `./dist/sunroom.tgz`. npm asks for two-factor approval, so run it where you can answer.
+3. Commit and push.
+
+The npm page shows `cli/README.md`.
+
 ### Accents
 
 Sage is the default accent (as in fezcodex's Studio theme). Any subtree can take an app colour:

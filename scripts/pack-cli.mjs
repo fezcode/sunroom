@@ -12,7 +12,7 @@ const out = path.join(root, 'dist');
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'sunroom-cli-'));
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
-fs.copyFileSync(path.join(root, 'cli', 'index.mjs'), path.join(work, 'index.mjs'));
+for (const f of ['index.mjs', 'README.md']) fs.copyFileSync(path.join(root, 'cli', f), path.join(work, f));
 fs.writeFileSync(
   path.join(work, 'package.json'),
   JSON.stringify(
@@ -22,7 +22,7 @@ fs.writeFileSync(
       description: 'Copy Sunroom components into your project.',
       type: 'module',
       bin: { sunroom: 'index.mjs' },
-      files: ['index.mjs'],
+      files: ['index.mjs', 'README.md'],
       engines: { node: '>=18' },
       keywords: ['react', 'components', 'tailwind', 'shadcn', 'cli'],
       homepage: 'https://fezcode.com/sunroom/',
