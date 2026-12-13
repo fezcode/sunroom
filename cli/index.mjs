@@ -156,10 +156,10 @@ function rewriteImports(cfg, content, target) {
 // npm package names (optionally scoped, optionally with a version range). The
 // names come from the registry and, on Windows, reach a shell: anything else is
 // refused rather than run.
-const PACKAGE_NAME = /^(@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*(@[a-zA-Z0-9.^~<>=*|+ -]+)?$/;
+const PACKAGE_NAME = /^(@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*(@[a-zA-Z0-9.^~=*+-]+)?$/;
 
 function install(cwd, pkgs, args) {
-  const unsafe = pkgs.filter((p) => !PACKAGE_NAME.test(p) || /[;&|`$<>"']/.test(p.replace(/@[^@]*$/, '')));
+  const unsafe = pkgs.filter((p) => !PACKAGE_NAME.test(p) || /[\s;&|`$<>"'%()!]/.test(p));
   if (unsafe.length) fail(`the registry asked to install something that is not a package name: ${unsafe.join(', ')}`);
   const pkg = readJSON(path.join(cwd, 'package.json')) || {};
   const have = { ...pkg.dependencies, ...pkg.devDependencies };
@@ -183,13 +183,15 @@ function install(cwd, pkgs, args) {
  */
 function planFile(cfg, file, cwd, recorded, args = {}) {
   const target = targetFor(cfg, file);
+  const abs = path.resolve(cwd, target);
+  const rel = path.relative(path.resolve(cwd), abs);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) fail(`the registry asked to write ${target}, which is outside the project.`);
   const content = rewriteImports(cfg, file.content, target);
-  const abs = path.join(cwd, target);
   if (!fs.existsSync(abs)) return { target, content, action: 'new' };
   const current = fs.readFileSync(abs, 'utf8');
   if (current.replace(/\r\n/g, '\n') === content) return { target, content, action: 'same' };
   if (recorded && hashText(current) === recorded) return { target, content, action: 'update' };
-  return { target, content, action: args.overwrite ? 'overwrite' : 'skip' };
+  return { target, content, action: args.overwrite ? 'overwrite' : 'skip', recorded: Boolean(recorded) };
 }
 
 // ------------------------------------------------------------------ diff
@@ -273,7 +275,8 @@ async function addItems(cwd, cfg, names, args) {
       const plan = planFile(cfg, file, cwd, before?.files?.[targetFor(cfg, file)], args);
       if (plan.action === 'skip') {
         complete = false;
-        say(`  ${c.yellow('skip')} ${plan.target} ${c.dim(`(you changed it; see the changes with "sunroom add ${item.name} --diff", replace with --overwrite)`)}`);
+        const why = plan.recorded ? 'you changed it' : 'it differs from the registry and sunroom has no record of installing it';
+        say(`  ${c.yellow('skip')} ${plan.target} ${c.dim(`(${why}; see the changes with "sunroom add ${item.name} --diff", replace with --overwrite)`)}`);
         continue;
       }
       files[plan.target] = hashText(plan.content);
@@ -331,7 +334,8 @@ async function init(cwd, args) {
   const cssAbs = path.join(cwd, css);
   const themeImport = `@import "./${path.posix.relative(path.posix.dirname(css), path.posix.join(cfg.paths.styles, 'sunroom.css'))}";`;
   let text = fs.existsSync(cssAbs) ? fs.readFileSync(cssAbs, 'utf8') : '';
-  if (!text.includes('sunroom.css')) {
+  if (!text.includes('sunroom.css') && args['dry-run']) say(`  ${c.dim('would add')} the Sunroom theme to ${css}`);
+  else if (!text.includes('sunroom.css')) {
     if (!/@import\s+["']tailwindcss["']/.test(text)) text = `@import "tailwindcss";\n${text}`;
     text = text.replace(/(@import\s+["']tailwindcss["'];?)/, `$1\n${themeImport}`);
     fs.mkdirSync(path.dirname(cssAbs), { recursive: true });
@@ -372,8 +376,8 @@ function compareVersions(a, b) {
 async function outdated(cwd) {
   const cfg = loadConfig(cwd);
   const rows = []; // { name, label, notes: string[], lines: string[], update: boolean }
-  if (cfg.installed && Object.keys(cfg.installed).length) {
-    for (const [name, rec] of Object.entries(cfg.installed)) {
+  {
+    for (const [name, rec] of Object.entries(cfg.installed || {})) {
       const item = await readRegistry(cfg.registry, name);
       if (!item) {
         rows.push({ name, label: 'not in the registry any more', notes: [], lines: [], update: false });
@@ -398,22 +402,23 @@ async function outdated(cwd) {
         rows.push({ name, label: `${latest}`, notes, lines: [], update: true });
       }
     }
-  } else {
-    // Installed before sunroom kept a record: compare the files that are there.
-    const index = await readRegistry(cfg.registry, 'registry');
-    if (!index) fail(`no registry index at ${cfg.registry}`);
-    for (const entry of index.items) {
-      if (!entry.files.every((file) => fs.existsSync(path.join(cwd, targetFor(cfg, file))))) continue;
-      const item = await readRegistry(cfg.registry, entry.name);
-      if (!item) continue;
-      if (item.files.some((file) => planFile(cfg, file, cwd).action !== 'same')) {
-        rows.push({ name: item.name, label: `version unknown, differs from latest ${item.meta?.version ?? ''}`.trim(), notes: [], lines: [], update: false });
-      }
-    }
+  }
+  // Items installed before sunroom kept a record (CLI 0.1): compare the files that are there.
+  const index = await readRegistry(cfg.registry, 'registry');
+  if (!index) fail(`no registry index at ${cfg.registry}`);
+  let current = Object.keys(cfg.installed || {}).length;
+  for (const entry of index.items) {
+    if (cfg.installed?.[entry.name]) continue;
+    if (!entry.files.every((file) => fs.existsSync(path.join(cwd, targetFor(cfg, file))))) continue;
+    const item = await readRegistry(cfg.registry, entry.name);
+    if (!item) continue;
+    if (item.files.some((file) => planFile(cfg, file, cwd).action !== 'same')) {
+      rows.push({ name: item.name, label: `version unknown, differs from latest ${item.meta?.version ?? ''}`.trim(), notes: [], lines: [], update: false });
+    } else current++;
   }
 
   if (!rows.length) {
-    say(`${c.green('✓')} Everything is up to date (${Object.keys(cfg.installed || {}).length} items).`);
+    say(`${c.green('✓')} Everything is up to date (${current} items).`);
     return;
   }
   for (const r of rows) {

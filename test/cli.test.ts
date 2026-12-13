@@ -307,3 +307,69 @@ describe('sunroom add --diff', () => {
     expect(fs.existsSync(path.join(dir, 'src/components/ui/dialog.tsx'))).toBe(false);
   });
 });
+
+describe('review fixes', () => {
+  it('outdated still checks items installed before records existed', () => {
+    const next = registryCopy((d) => {
+      const file = path.join(d, 'button.json');
+      const item = JSON.parse(fs.readFileSync(file, 'utf8'));
+      item.files[0].content += '// 1.1.0\n';
+      item.meta.version = '1.1.0';
+      fs.writeFileSync(file, JSON.stringify(item));
+    });
+    const dir = installedThenMoved(next);
+    const cfg = readCfg(dir);
+    delete cfg.installed.button; // installed by 0.1.x: no record
+    writeCfg(dir, cfg);
+    const r = run(dir, 'outdated');
+    expect(r.code).toBe(1);
+    expect(r.out).toMatch(/button.*version unknown/);
+  });
+
+  it.each(['react@1 | calc', 'react@>out.txt', 'react@1 & calc'])('refuses the package name %s from a registry', (name) => {
+    const evil = registryCopy((d) => {
+      const item = JSON.parse(fs.readFileSync(path.join(d, 'badge.json'), 'utf8'));
+      item.dependencies = [name];
+      item.registryDependencies = [];
+      fs.writeFileSync(path.join(d, 'badge.json'), JSON.stringify(item));
+    });
+    const dir = project(false);
+    run(dir, 'init', '--registry', evil);
+    const r = spawnSync(process.execPath, [cli, 'add', 'badge', '--cwd', dir], { encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr + r.stdout).toContain('not a package name');
+  });
+
+  it('refuses a registry file target outside the project', () => {
+    const evil = registryCopy((d) => {
+      const item = JSON.parse(fs.readFileSync(path.join(d, 'theme.json'), 'utf8'));
+      item.files[0].target = '../../escaped.css';
+      fs.writeFileSync(path.join(d, 'theme.json'), JSON.stringify(item));
+    });
+    const dir = project(false);
+    const r = run(dir, 'init', '--registry', evil);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('outside the project');
+    expect(fs.existsSync(path.resolve(dir, '../../escaped.css'))).toBe(false);
+  });
+
+  it('does not claim you changed a file it never recorded', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    const cfg = readCfg(dir);
+    delete cfg.installed;
+    writeCfg(dir, cfg);
+    const r = run(dir, 'add', 'sidebar');
+    expect(r.out).toContain('skip');
+    expect(r.out).not.toContain('you changed it');
+    expect(r.out).toContain('--diff');
+  });
+
+  it('init --dry-run leaves the stylesheet alone', () => {
+    const dir = project(false);
+    const css = path.join(dir, 'src/index.css');
+    const before = fs.readFileSync(css, 'utf8');
+    run(dir, 'init', '--registry', registry, '--dry-run');
+    expect(fs.readFileSync(css, 'utf8')).toBe(before);
+    expect(fs.existsSync(path.join(dir, 'sunroom.json'))).toBe(false);
+  });
+});

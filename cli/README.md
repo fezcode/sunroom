@@ -27,6 +27,10 @@ Every component has its own version and changelog. The CLI remembers what it ins
 edited your copy. Running `add` again updates files you never edited; files you edited are skipped
 unless you pass `--overwrite`, so look at `sunroom add <name> --diff` first.
 
+Upgrading from 0.1: components installed by 0.1 have no record, so `outdated` compares them with the
+registry and lists the ones that differ as "version unknown". `add` treats those as possibly edited:
+check them with `--diff`, then use `--overwrite`. From then on they are recorded.
+
 ## Commands
 
 | Command | What it does |

@@ -434,6 +434,10 @@ export function CliPage() {
           Running <Code>sunroom add</Code> again updates files you never changed. Files you changed are skipped: compare them with{' '}
           <Code>sunroom add &lt;name&gt; --diff</Code>, then replace them with <Code>--overwrite</Code> or carry the change over by hand.
         </P>
+        <P>
+          Components installed with CLI 0.1 have no record yet: <Code>sunroom outdated</Code> lists the ones that differ from the registry as
+          version unknown. Check them with <Code>--diff</Code> and replace them with <Code>--overwrite</Code>; after that they are recorded.
+        </P>
         <P>This is version {CLI_VERSION} of the CLI. Its version is separate from the components' versions.</P>
       </Section>
       <Section id="flags" title="Flags">{table(flags, ['Flag', 'Meaning'])}</Section>
