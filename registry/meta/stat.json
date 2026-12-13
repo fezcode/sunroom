@@ -4,8 +4,15 @@
   "title": "Stat",
   "description": "A dashboard metric with a soft label, a big number and a change that says which way it moved.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New StatIcon part: a round icon chip above the label."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

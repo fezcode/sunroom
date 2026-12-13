@@ -4,8 +4,15 @@
   "title": "Typography",
   "description": "A Prose wrapper that styles rendered Markdown in Sunroom, plus heading, lead and muted text pieces.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New size=\"compact\" on Prose for notes and comments in panels."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

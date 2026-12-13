@@ -26,8 +26,25 @@ function ContextMenu(props: React.ComponentProps<typeof ContextMenuPrimitive.Roo
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
 }
 
-function ContextMenuTrigger(props: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
-  return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />;
+function ContextMenuTrigger({
+  longPress = true,
+  onPointerDown,
+  ...props
+}: React.ComponentProps<typeof ContextMenuPrimitive.Trigger> & {
+  /** Open on a long press with a finger or pen. Turn off where a held finger drags something. */
+  longPress?: boolean;
+}) {
+  return (
+    <ContextMenuPrimitive.Trigger
+      data-slot="context-menu-trigger"
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        // Radix skips its long-press timer when the event is already handled.
+        if (!longPress && event.pointerType !== 'mouse') event.preventDefault();
+      }}
+      {...props}
+    />
+  );
 }
 
 function ContextMenuPortal(props: React.ComponentProps<typeof ContextMenuPrimitive.Portal>) {

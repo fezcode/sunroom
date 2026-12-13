@@ -4,8 +4,15 @@
   "title": "Context menu",
   "description": "The dropdown menu's card of actions, opened with a right-click or the menu key where you point.",
   "category": "overlays",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New longPress prop on ContextMenuTrigger to turn off opening on a long press."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

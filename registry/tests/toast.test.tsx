@@ -113,4 +113,16 @@ describe('Toast', () => {
       await expectAccessible(part);
     }
   });
+  it('sits where position says and swipes towards that edge', async () => {
+    render(<Toaster position="top-center" />);
+    const viewport = document.querySelector('[data-slot="toaster"]') as HTMLElement;
+    expect(viewport).toHaveAttribute('data-position', 'top-center');
+    expect(viewport).toHaveClass('top-0');
+    expect(viewport).not.toHaveClass('bottom-0');
+    act(() => {
+      toast('Up here');
+    });
+    expect(await screen.findByText('Up here')).toBeInTheDocument();
+    expect(cardFor('Up here')).toHaveAttribute('data-swipe-direction', 'up');
+  });
 });

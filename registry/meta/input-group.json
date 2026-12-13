@@ -4,8 +4,15 @@
   "title": "Input group",
   "description": "An input or textarea with icons, text and small buttons attached inside the same rounded box.",
   "category": "forms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "changes": [
+        "A textarea with an addon above or below it keeps its own height."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

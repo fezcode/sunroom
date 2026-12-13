@@ -7,6 +7,10 @@
     "version": "1.0.0",
     "hash": "ba600220bb409bdb3d545a78f5b4224fa5249ee275381e8fb0aea0cb9fdf04e3"
   },
+  "alert-dialog": {
+    "version": "1.0.0",
+    "hash": "fe9dd7efa1eb21599ffb7ee233322721856bd5dcf851129c141a6f77a7456022"
+  },
   "arrive": {
     "version": "1.0.0",
     "hash": "cefafed9b149c5517449532fccd23affbab92bf30b953767b73ca4ffb94d9d0e"
@@ -28,8 +32,8 @@
     "hash": "a5b952e197a83d9fd74bc62cac2940aa4d28248f6d104ea556e0dce21f089060"
   },
   "button": {
-    "version": "1.0.0",
-    "hash": "ef75a4d6d00264e3946c12f281b3d11e526b56fbfad3a03cc4b3141a428796ac"
+    "version": "1.1.0",
+    "hash": "65129870a06eb479b4f7c5c70e498914f5874186efe9cf8ed64eef39b18cd005"
   },
   "button-group": {
     "version": "1.0.0",
@@ -68,28 +72,28 @@
     "hash": "2b4c2ad0bf57580e1ee695a83beb4df4e3d48e440171b9b21295015bcc8645ba"
   },
   "command": {
-    "version": "1.0.0",
-    "hash": "61b77c478a05f9c3cb230a86e7e438361e82f457f99d4fb31dbdfe10058d7600"
+    "version": "1.1.0",
+    "hash": "eb75fccdb9de72d89102440221492d6a63f60b013e1d7af840b6455485da4714"
   },
   "context-menu": {
-    "version": "1.0.0",
-    "hash": "7c4087ae9f18b7873c7c0e2445de7ae6befeb22aa9037f88a7d0b4741e8d451c"
+    "version": "1.1.0",
+    "hash": "928c004107c5350dc7280fc0f975d8939fc84b2d54e39181c6bcd4874a5c7eac"
   },
   "dashboard": {
     "version": "1.0.0",
     "hash": "f57ec0b23f646d645c8022170d5b318db4bbf5e90d410c0e7666ccbe35d4c932"
   },
   "data-table": {
-    "version": "1.0.0",
-    "hash": "93551d46bbb67c58cc692a34e944e02b2b84d23cadd0b08dbb2a20abb3cf9ad6"
+    "version": "1.1.0",
+    "hash": "c1a634bb2a9950d44212e3082c475b99e2b6bb2b7524f48c35b3d49875463b66"
   },
   "date-picker": {
-    "version": "1.0.0",
-    "hash": "47d0bc88c1f6c5dec47fd2ba43024e3f5d8fd25261e436d000ff889028180eba"
+    "version": "1.1.0",
+    "hash": "8a016c5f05e698faacb1656b52c268f99cb4cc9047e9a4bd9fcb571731d56160"
   },
   "dialog": {
-    "version": "1.0.0",
-    "hash": "405f20264dcfc0fdc4bea116e9d8f1cfa7a5494da14c0bb98bdf291733eb552e"
+    "version": "1.1.0",
+    "hash": "b85298a41e2ca8e97471d5d6d6d5a54cdafca4b6cd2774b21d1f907e88a4c6a8"
   },
   "drawer": {
     "version": "1.0.0",
@@ -124,16 +128,16 @@
     "hash": "3a1fa1a1eb63a1a52b0b8adae8313d977a12f98ce98e573bea28c713fa423277"
   },
   "inbox": {
-    "version": "1.0.0",
-    "hash": "387d34394908d8cf657790d2da3e9a8135dd7cd0ca290b7c4ceaf81f33f7143c"
+    "version": "1.0.1",
+    "hash": "51c2e5d22251894dc415c77a597f3ffc749a82f0e729789d017d81b046754fde"
   },
   "input": {
     "version": "1.0.0",
     "hash": "65f18143530471f243fd2727159508fa41ded897b6f5b9f862cdeac0fd3e7775"
   },
   "input-group": {
-    "version": "1.0.0",
-    "hash": "706c7ad46dca15560589ba00c3ac1914a2d52d0f972850a7f7d8979dbe692b7a"
+    "version": "1.0.1",
+    "hash": "df28ffd7a472c675a5845b6a7ac22853fea04040046a84214418cd0c8eda295d"
   },
   "input-otp": {
     "version": "1.0.0",
@@ -196,8 +200,8 @@
     "hash": "836f27029a829b7587b78ada843798c2f5d983f3f695744ac0456908cc96129b"
   },
   "progress": {
-    "version": "1.0.0",
-    "hash": "a628a2cf52e505af16c2a50485d6ccbe1638bc6ff5df85d46b2f1ca7dc96321f"
+    "version": "1.1.0",
+    "hash": "8b587e74bcd89289226a1b3e58ee9a645ac8fbd76fe1bb63f9e5106d105d6244"
   },
   "radio-group": {
     "version": "1.0.0",
@@ -208,8 +212,8 @@
     "hash": "15d7db42f4be2b91a72e4c33f12e7ec81fef2aec7ada128bb0670f5825e0c3e8"
   },
   "scroll-area": {
-    "version": "1.0.0",
-    "hash": "1af79e974fac6bbc79b0073531743e60ab350f4f602b8ec2affcd177f884a620"
+    "version": "2.0.0",
+    "hash": "43e8f25cd4b43baa5945745fa384d06925fc1a7e7fb5030b124e3b9808598782"
   },
   "select": {
     "version": "1.0.0",
@@ -256,8 +260,8 @@
     "hash": "b6acdabb92c20b0b750fbfea41333d7bff17ecce47b4f1bbc1aa76bf5a246238"
   },
   "stat": {
-    "version": "1.0.0",
-    "hash": "ddd06bc6ebb8b45d762749e5bbbffbe21e60d72adfa17cf5ef23f5541a47eb09"
+    "version": "1.1.0",
+    "hash": "0e843c5e42c7c8f398dd813035a47be024b7cea16b7337e7527374cb4ea37548"
   },
   "switch": {
     "version": "1.0.0",
@@ -284,8 +288,8 @@
     "hash": "c8b34382e8070876b4330be12fd96ac68dce6ae1c677ced2b4f296b284227dea"
   },
   "toast": {
-    "version": "1.0.0",
-    "hash": "2d9fda4de3a73bc36158308ec936d70a878bc5e873238258cc2a3dff29303b08"
+    "version": "1.1.0",
+    "hash": "28b12d115c11b4752a0e05cfeb4e4668683f0cc5b90728540d7839358a7807d2"
   },
   "toggle-group": {
     "version": "1.0.0",
@@ -296,8 +300,8 @@
     "hash": "b2cc2a240dc8237c876de1193821c0f527c249b6aedea47fc0f263ba76d0df36"
   },
   "typography": {
-    "version": "1.0.0",
-    "hash": "96cf176ef1df358170235881d82858ca2e92a141eabe19d78fe7dad772015f8c"
+    "version": "1.1.0",
+    "hash": "db6b8e3e2aecb38ab174f3491794ff07b6456e3c61e480fbe0fa45ecb550a041"
   },
   "utils": {
     "version": "1.0.0",

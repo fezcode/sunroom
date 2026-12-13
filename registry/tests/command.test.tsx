@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Command, CommandDialog, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import CommandDemo from '@/demos/command';
 import { expectAccessible } from '../../test/a11y';
 
@@ -102,5 +102,20 @@ describe('Command', () => {
   it('open palette has no accessibility violations', async () => {
     const { dialog } = await openPalette();
     await expectAccessible(dialog);
+  });
+  it('leaves filtering to you with shouldFilter off, in a dialog too', async () => {
+    render(
+      <CommandDialog open shouldFilter={false} title="Search tasks">
+        <CommandInput placeholder="Search" />
+        <CommandList>
+          <CommandItem>Water the plants</CommandItem>
+          <CommandItem>Call the plumber</CommandItem>
+        </CommandList>
+      </CommandDialog>,
+    );
+    const input = await screen.findByRole('combobox', { name: 'Search tasks' });
+    await userEvent.type(input, 'zzz');
+    expect(screen.getByRole('option', { name: 'Water the plants' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Call the plumber' })).toBeInTheDocument();
   });
 });

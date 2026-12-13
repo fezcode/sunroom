@@ -4,8 +4,15 @@
   "title": "Button",
   "description": "Actions in ink, quiet, light, accent, outline, danger and link styles, in four sizes.",
   "category": "actions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New ghost variant: no surface until the pointer is on it."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

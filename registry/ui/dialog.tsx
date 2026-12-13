@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils';
 /*
  * A white sheet on a soft ink veil, 32px corners like a Sunroom tile. It rises
  * in gently and goes quickly. Focus is trapped, Escape and the veil close it,
- * and focus returns to whatever opened it.
+ * and focus returns to whatever opened it. size="full" is for whole screens
+ * such as settings: it fills a phone and sits inset on anything wider.
  */
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -43,19 +44,31 @@ function DialogContent({
   className,
   children,
   showClose = true,
+  size = 'default',
+  overlayClassName,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /** Show the round close button in the corner. */
   showClose?: boolean;
+  /** `full` fills a phone screen and sits inset, as tall as the window, on wider ones. */
+  size?: 'default' | 'full';
+  /** Classes for the veil behind the dialog. */
+  overlayClassName?: string;
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-size={size}
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
-          'rounded-tile bg-panel p-7 text-ink shadow-float outline-none sm:p-8',
+          'fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 gap-4',
+          'bg-panel p-7 text-ink shadow-float outline-none sm:p-8',
+          size === 'default' && 'grid w-[calc(100%-2rem)] max-w-lg rounded-tile',
+          size === 'full' && [
+            'flex h-dvh w-full max-w-none flex-col overflow-hidden rounded-none',
+            'sm:h-[calc(100dvh-3rem)] sm:w-[calc(100%-3rem)] sm:max-w-5xl sm:rounded-tile',
+          ],
           'data-[state=open]:animate-day-rise data-[state=closed]:animate-day-out',
           className,
         )}

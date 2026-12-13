@@ -167,4 +167,45 @@ describe('DataTable', () => {
     const { container } = render(<DataTableDemo />);
     await expectAccessible(container);
   });
+  it('opens a row on click but leaves its controls alone, and passes row props', async () => {
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        label="Drops"
+        columns={columns}
+        data={drops}
+        rowLabel={dropLabel}
+        onRowClick={onRowClick}
+        rowProps={(drop) => ({ 'data-kind': drop.kind })}
+      />,
+    );
+    const row = screen.getByRole('row', { name: /Beach\.jpg/ });
+    expect(row).toHaveAttribute('data-kind', 'Image');
+    await userEvent.click(within(row).getByText('Beach.jpg'));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick.mock.calls[0][0]).toEqual(drops[1]);
+    await userEvent.click(within(row).getByRole('checkbox', { name: 'Select Beach.jpg' }));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets you hold the selection yourself', async () => {
+    const onRowSelectionChange = vi.fn();
+    render(
+      <DataTable
+        label="Drops"
+        columns={columns}
+        data={drops}
+        rowLabel={dropLabel}
+        getRowId={(drop) => drop.name}
+        rowSelection={{ 'Notes.txt': true }}
+        onRowSelectionChange={onRowSelectionChange}
+      />,
+    );
+    expect(screen.getByRole('checkbox', { name: 'Select Notes.txt' })).toBeChecked();
+    expect(screen.getByText('1 of 5 selected')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Beach.jpg' }));
+    expect(onRowSelectionChange).toHaveBeenLastCalledWith({ 'Notes.txt': true, 'Beach.jpg': true });
+    // Controlled: nothing changes until the parent passes the new selection.
+    expect(screen.getByRole('checkbox', { name: 'Select Beach.jpg' })).not.toBeChecked();
+  });
 });

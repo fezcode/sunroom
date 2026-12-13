@@ -40,4 +40,21 @@ describe('ScrollArea', () => {
     const { container } = render(<ScrollAreaDemo />);
     await expectAccessible(container);
   });
+  it('keeps content to its width unless it scrolls sideways', () => {
+    const { rerender } = render(
+      <ScrollArea className="h-20">
+        <p>Tall</p>
+      </ScrollArea>,
+    );
+    const viewport = screen.getByText('Tall').closest('[data-slot="scroll-area-viewport"]') as HTMLElement;
+    expect(viewport).toHaveClass('[&>div]:block!');
+    rerender(
+      <ScrollArea orientation="horizontal" className="h-20">
+        <p>Tall</p>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>,
+    );
+    expect(viewport).not.toHaveClass('[&>div]:block!');
+    expect(viewport.closest('[data-slot="scroll-area"]')).toHaveAttribute('data-orientation', 'horizontal');
+  });
 });

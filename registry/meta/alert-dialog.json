@@ -1,0 +1,18 @@
+{
+  "name": "alert-dialog",
+  "type": "ui",
+  "title": "Alert dialog",
+  "description": "A dialog that waits for an answer: no close button, and only its buttons or Escape close it.",
+  "category": "overlays",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "changes": ["First release."]
+    }
+  ],
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils", "button"],
+  "files": ["ui/alert-dialog.tsx"]
+}

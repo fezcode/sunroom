@@ -47,6 +47,14 @@ type PickerProps = TriggerProps & {
   align?: 'start' | 'center' | 'end';
   /** The accessible name of the popover. */
   calendarLabel?: string;
+  /** The first day of the week: 0 is Sunday, 1 is Monday. Defaults to the locale's. */
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+};
+
+type DatePickerFooterApi = {
+  /** Choose a date (or undefined to clear) and close the popover. */
+  select: (date: Date | undefined) => void;
+  close: () => void;
 };
 
 type DateRangePreset = {
@@ -146,11 +154,18 @@ function DatePicker({
   captionLayout,
   align = 'start',
   calendarLabel = 'Choose a date',
+  weekStartsOn,
+  footer,
   ...props
 }: PickerProps & {
   value?: Date;
   defaultValue?: Date;
   onValueChange?: (date: Date | undefined) => void;
+  /**
+   * A row under the calendar, e.g. Today and Clear buttons. A function gets
+   * `select` (choose a date, or undefined to clear, and close) and `close`.
+   */
+  footer?: React.ReactNode | ((api: DatePickerFooterApi) => React.ReactNode);
 }) {
   const [date, setDate] = useControllableValue(value, defaultValue, onValueChange);
   const [isOpen, setOpen] = useOpenState(open, defaultOpen, onOpenChange);
@@ -173,7 +188,21 @@ function DatePicker({
           startMonth={startMonth}
           endMonth={endMonth}
           captionLayout={captionLayout}
+          weekStartsOn={weekStartsOn}
         />
+        {footer ? (
+          <div data-slot="date-picker-footer" className="mt-3 flex items-center gap-2 border-t border-line pt-3">
+            {typeof footer === 'function'
+              ? footer({
+                  select: (next) => {
+                    setDate(next);
+                    setOpen(false);
+                  },
+                  close: () => setOpen(false),
+                })
+              : footer}
+          </div>
+        ) : null}
       </PopoverContent>
     </Popover>
   );
@@ -195,6 +224,7 @@ function DateRangePicker({
   captionLayout,
   align = 'start',
   calendarLabel = 'Choose dates',
+  weekStartsOn,
   numberOfMonths = 2,
   presets = false,
   ...props
@@ -273,10 +303,11 @@ function DateRangePicker({
           startMonth={startMonth}
           endMonth={endMonth}
           captionLayout={captionLayout}
+          weekStartsOn={weekStartsOn}
         />
       </PopoverContent>
     </Popover>
   );
 }
 
-export { DatePicker, DateRangePicker, type DateRangePreset };
+export { DatePicker, DateRangePicker, type DatePickerFooterApi, type DateRangePreset };

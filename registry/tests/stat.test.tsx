@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { Stat, StatDelta, StatDescription, StatLabel, StatValue } from '@/components/ui/stat';
+import { Stat, StatDelta, StatDescription, StatIcon, StatLabel, StatValue } from '@/components/ui/stat';
 import StatDemo from '@/demos/stat';
 import { expectAccessible } from '../../test/a11y';
 
@@ -66,5 +66,19 @@ describe('Stat', () => {
   it('demo has no accessibility violations', async () => {
     const { container } = render(<StatDemo />);
     await expectAccessible(container);
+  });
+  it('shows a decorative icon chip', () => {
+    render(
+      <Stat>
+        <StatIcon>
+          <svg data-testid="glyph" />
+        </StatIcon>
+        <StatLabel>Open tasks</StatLabel>
+        <StatValue>12</StatValue>
+      </Stat>,
+    );
+    const chip = screen.getByTestId('glyph').parentElement as HTMLElement;
+    expect(chip).toHaveAttribute('data-slot', 'stat-icon');
+    expect(chip).toHaveAttribute('aria-hidden', 'true');
   });
 });

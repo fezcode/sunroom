@@ -21,6 +21,7 @@ import {
   type Column,
   type ColumnDef,
   type RowData,
+  type RowSelectionState,
 } from '@tanstack/react-table';
 import {
   CaretDownIcon,
@@ -57,6 +58,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * `enableHiding: false` on a column to opt it out. `meta.className` styles a
  * column's header and cells (e.g. text-right), and `meta.label` names it in
  * the column menu when its header is not plain text.
+ *
+ * Selection can be controlled with `rowSelection` and `onRowSelectionChange`
+ * (a map of row id to true). `onRowClick` makes rows open something; clicks on
+ * buttons, links and fields inside a row are left alone. `rowProps` adds
+ * attributes to each row.
  */
 
 type DataTableColumnMeta = {
@@ -141,6 +147,39 @@ function DataTableColumnHeader<TData extends RowData, TValue>({
   );
 }
 
+function DataTableRow({
+  selected,
+  rowProps,
+  onRowClick,
+  children,
+}: {
+  selected: boolean;
+  rowProps?: DataTableRowProps;
+  onRowClick?: (event: React.MouseEvent<HTMLTableRowElement>) => void;
+  children: React.ReactNode;
+}) {
+  const { className, onClick, ...rest } = rowProps ?? {};
+  return (
+    <TableRow
+      {...rest}
+      data-state={selected ? 'selected' : undefined}
+      className={cn(onRowClick && 'cursor-pointer', className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!onRowClick || event.defaultPrevented) return;
+        // Controls inside the row keep their own clicks.
+        const target = event.target as Element;
+        if (target.closest('button, a, input, select, textarea, label, [role=checkbox], [role=button]')) return;
+        onRowClick(event);
+      }}
+    >
+      {children}
+    </TableRow>
+  );
+}
+
+type DataTableRowProps = React.ComponentProps<'tr'> & { [key: `data-${string}`]: string | undefined };
+
 type DataTableProps<TData extends RowData> = Omit<React.ComponentProps<'div'>, 'children'> & {
   /** Column definitions; keep them stable (module scope or useMemo). */
   columns: ReadonlyArray<DataTableColumnDef<TData, any>>;
@@ -165,6 +204,13 @@ type DataTableProps<TData extends RowData> = Omit<React.ComponentProps<'div'>, '
   pageSizeOptions?: ReadonlyArray<number>;
   /** Shown in place of rows when nothing matches. */
   emptyMessage?: React.ReactNode;
+  /** The selected rows as a map of row id to true, when you hold the selection yourself. */
+  rowSelection?: RowSelectionState;
+  onRowSelectionChange?: (selection: RowSelectionState) => void;
+  /** Called when a row is clicked anywhere but on a control inside it. */
+  onRowClick?: (row: TData, event: React.MouseEvent<HTMLTableRowElement>) => void;
+  /** Extra attributes for each row, e.g. data attributes or a class. */
+  rowProps?: (row: TData) => DataTableRowProps;
 };
 
 function DataTable<TData extends RowData>({
@@ -180,6 +226,10 @@ function DataTable<TData extends RowData>({
   pageSize = 10,
   pageSizeOptions = [10, 20, 50],
   emptyMessage = 'No results.',
+  rowSelection,
+  onRowSelectionChange,
+  onRowClick,
+  rowProps,
   className,
   ...props
 }: DataTableProps<TData>) {
@@ -199,6 +249,11 @@ function DataTable<TData extends RowData>({
     data,
     getRowId,
     initialState: { pagination: { pageIndex: 0, pageSize } },
+    ...(rowSelection !== undefined && {
+      state: { rowSelection },
+      onRowSelectionChange: (updater: RowSelectionState | ((old: RowSelectionState) => RowSelectionState)) =>
+        onRowSelectionChange?.(typeof updater === 'function' ? updater(rowSelection) : updater),
+    }),
   });
 
   const { pagination } = table.state;
@@ -306,7 +361,12 @@ function DataTable<TData extends RowData>({
         <TableBody>
           {rows.length ? (
             rows.map((row) => (
-              <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
+              <DataTableRow
+                key={row.id}
+                selected={row.getIsSelected()}
+                rowProps={rowProps?.(row.original)}
+                onRowClick={onRowClick ? (event) => onRowClick(row.original, event) : undefined}
+              >
                 {row.getVisibleCells().map((cell) => {
                   const isSelect = cell.column.id === SELECT_COLUMN_ID;
                   return (
@@ -326,7 +386,7 @@ function DataTable<TData extends RowData>({
                     </TableCell>
                   );
                 })}
-              </TableRow>
+              </DataTableRow>
             ))
           ) : (
             <TableRow className="hover:bg-transparent">
@@ -397,4 +457,5 @@ export {
   type DataTableColumnMeta,
   type DataTableFeatures,
   type DataTableProps,
+  type DataTableRowProps,
 };

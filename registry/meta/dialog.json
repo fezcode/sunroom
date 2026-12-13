@@ -4,8 +4,16 @@
   "title": "Dialog",
   "description": "A modal sheet with a veil, focus trap, Escape to close and focus return.",
   "category": "overlays",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New size=\"full\" on DialogContent: fills a phone screen and sits inset on wider ones.",
+        "New overlayClassName on DialogContent to style the veil."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

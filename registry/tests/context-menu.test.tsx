@@ -103,4 +103,23 @@ describe('ContextMenu', () => {
     const { menu } = await openDemoMenu();
     await expectAccessible(menu);
   });
+  it('can leave long presses to the surface under it', () => {
+    const onPointerDown = vi.fn((event: React.PointerEvent) => event.defaultPrevented);
+    render(
+      <ContextMenu>
+        <ContextMenuTrigger longPress={false} onPointerDown={onPointerDown}>
+          Board
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Add note</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>,
+    );
+    const board = screen.getByText('Board');
+    // A finger press is marked handled, so Radix starts no long-press timer.
+    expect(fireEvent.pointerDown(board, { pointerType: 'touch' })).toBe(false);
+    // The mouse is left alone.
+    expect(fireEvent.pointerDown(board, { pointerType: 'mouse' })).toBe(true);
+    expect(onPointerDown).toHaveBeenCalledTimes(2);
+  });
 });

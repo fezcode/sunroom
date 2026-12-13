@@ -4,8 +4,15 @@
   "title": "Progress",
   "description": "A round accent bar that shows how far along something is, with an accessible value.",
   "category": "feedback",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New tone prop for an app colour and color prop for any CSS colour."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

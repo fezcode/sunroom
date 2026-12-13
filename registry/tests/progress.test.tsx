@@ -53,4 +53,13 @@ describe('Progress', () => {
     const { container } = render(<ProgressDemo />);
     await expectAccessible(container);
   });
+  it('takes an app tone or any colour for its fill', () => {
+    const { rerender } = render(<Progress aria-label="Storage" value={40} tone="terra" />);
+    const indicator = () => document.querySelector('[data-slot="progress-indicator"]') as HTMLElement;
+    expect(indicator()).toHaveClass('bg-terra');
+    expect(indicator()).not.toHaveClass('bg-accent');
+    rerender(<Progress aria-label="Storage" value={40} color="rgb(10, 20, 30)" />);
+    expect(indicator()).toHaveStyle({ backgroundColor: 'rgb(10, 20, 30)' });
+    expect(indicator()).not.toHaveClass('bg-accent');
+  });
 });

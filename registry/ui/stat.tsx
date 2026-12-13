@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /*
  * A dashboard metric: a soft label, a big display number and how it moved.
- * White by default, or one app tint. The delta reads its direction aloud
+ * StatIcon puts a round icon chip above the label. White by default, or one app tint. The delta reads its direction aloud
  * ("Increased by 12%"); sage means good and danger means bad, and a fall can be
  * good (fewer failed uploads), so the colour follows `trend`, not the arrow.
  */
@@ -27,6 +27,21 @@ const statVariants = cva('flex flex-col gap-2 rounded-card p-6 text-ink', {
 function Stat({ className, tone, ...props }: React.ComponentProps<'div'> & VariantProps<typeof statVariants>) {
   return (
     <div data-slot="stat" data-tone={tone ?? 'panel'} className={cn(statVariants({ tone }), className)} {...props} />
+  );
+}
+
+function StatIcon({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="stat-icon"
+      aria-hidden="true"
+      className={cn(
+        'mb-1 flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-ink',
+        '[&_svg]:pointer-events-none [&_svg:not([class*=size-])]:size-5',
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -97,4 +112,4 @@ function StatDescription({ className, ...props }: React.ComponentProps<'p'>) {
   return <p data-slot="stat-description" className={cn('text-[13px] leading-snug text-ink/70', className)} {...props} />;
 }
 
-export { Stat, StatDelta, StatDescription, StatLabel, StatValue, statVariants };
+export { Stat, StatDelta, StatDescription, StatIcon, StatLabel, StatValue, statVariants };

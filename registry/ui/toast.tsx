@@ -5,8 +5,8 @@ import { XIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 /*
- * Quiet notifications in the bottom-right corner. Render <Toaster /> once near
- * the root, then call toast(), toast.success() or toast.error() from anywhere.
+ * Quiet notifications in the bottom-right corner (or wherever `position` puts
+ * them). Render <Toaster /> once near the root, then call toast(), toast.success() or toast.error() from anywhere.
  * At most three show at a time; each eases in, waits five seconds (paused while
  * hovered or focused), and can be swiped away to the right.
  */
@@ -124,9 +124,10 @@ function ToastCard({ item }: { item: ToastItem }) {
       className={cn(
         'pointer-events-auto relative flex w-full items-start gap-3 rounded-card bg-panel py-3.5 pr-3 pl-5 text-ink shadow-pop',
         'data-[state=open]:animate-day-in data-[state=closed]:animate-day-out',
-        'data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]',
-        'data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[translate] data-[swipe=cancel]:duration-200 data-[swipe=cancel]:ease-day',
-        'data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=end]:animate-day-fade-out',
+        'data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:translate-y-[var(--radix-toast-swipe-move-y)]',
+        'data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:translate-y-0 data-[swipe=cancel]:transition-[translate] data-[swipe=cancel]:duration-200 data-[swipe=cancel]:ease-day',
+        'data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=end]:translate-y-[var(--radix-toast-swipe-end-y)]',
+        'data-[swipe=end]:animate-day-fade-out',
       )}
     >
       {variant !== 'default' && (
@@ -173,13 +174,38 @@ function ToastCard({ item }: { item: ToastItem }) {
   );
 }
 
+type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+const toasterPositions: Record<ToastPosition, string> = {
+  'top-left': 'top-0 left-0',
+  'top-center': 'top-0 left-1/2 -translate-x-1/2',
+  'top-right': 'top-0 right-0',
+  'bottom-left': 'bottom-0 left-0',
+  'bottom-center': 'bottom-0 left-1/2 -translate-x-1/2',
+  'bottom-right': 'right-0 bottom-0',
+};
+
+// Toasts leave towards the nearest edge.
+const toasterSwipe: Record<ToastPosition, 'left' | 'right' | 'up' | 'down'> = {
+  'top-left': 'left',
+  'top-center': 'up',
+  'top-right': 'right',
+  'bottom-left': 'left',
+  'bottom-center': 'down',
+  'bottom-right': 'right',
+};
+
 function Toaster({
   className,
   duration = 5000,
-  swipeDirection = 'right',
+  position = 'bottom-right',
+  swipeDirection = toasterSwipe[position],
   ...props
 }: React.ComponentProps<typeof ToastPrimitive.Viewport> &
-  Pick<React.ComponentProps<typeof ToastPrimitive.Provider>, 'duration' | 'swipeDirection'>) {
+  Pick<React.ComponentProps<typeof ToastPrimitive.Provider>, 'duration' | 'swipeDirection'> & {
+    /** The corner or edge the stack sits at. */
+    position?: ToastPosition;
+  }) {
   const toasts = React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   return (
     <ToastPrimitive.Provider duration={duration} swipeDirection={swipeDirection} label="Notification">
@@ -188,8 +214,10 @@ function Toaster({
       ))}
       <ToastPrimitive.Viewport
         data-slot="toaster"
+        data-position={position}
         className={cn(
-          'fixed right-0 bottom-0 z-[100] m-0 flex max-h-screen w-full list-none flex-col gap-3 p-4 outline-none',
+          toasterPositions[position],
+          'fixed z-[100] m-0 flex max-h-screen w-full list-none flex-col gap-3 p-4 outline-none',
           'sm:max-w-sm sm:p-6',
           className,
         )}
@@ -200,4 +228,4 @@ function Toaster({
 }
 
 export { Toaster, toast };
-export type { ToastAction, ToastOptions, ToastVariant };
+export type { ToastAction, ToastOptions, ToastPosition, ToastVariant };

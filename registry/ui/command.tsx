@@ -28,9 +28,13 @@ function CommandDialog({
   className,
   showClose = false,
   loop = true,
+  shouldFilter,
+  filter,
+  contentProps,
   children,
   ...props
-}: React.ComponentProps<typeof Dialog> & {
+}: React.ComponentProps<typeof Dialog> &
+  Pick<React.ComponentProps<typeof CommandPrimitive>, 'shouldFilter' | 'filter'> & {
   /** Read by screen readers; also names the search field. */
   title?: string;
   /** Read by screen readers. */
@@ -40,17 +44,20 @@ function CommandDialog({
   showClose?: boolean;
   /** Arrow keys wrap around at the ends of the list. */
   loop?: boolean;
+  /** Props for the dialog's content, e.g. onEscapeKeyDown. */
+  contentProps?: Omit<React.ComponentProps<typeof DialogContent>, 'children' | 'className' | 'showClose'>;
 }) {
   return (
     <Dialog {...props}>
       <DialogContent
+        {...contentProps}
         data-slot="command-dialog"
         showClose={showClose}
         className={cn('top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden rounded-tile p-0 sm:p-0', className)}
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
-        <Command label={title} loop={loop} className="rounded-none">
+        <Command label={title} loop={loop} shouldFilter={shouldFilter} filter={filter} className="rounded-none">
           {children}
         </Command>
       </DialogContent>

@@ -7,17 +7,36 @@ import { cn } from '@/lib/utils';
  * A scrolling box with slim, rounded scrollbars that look the same everywhere:
  * a soft wash thumb that darkens under the pointer. Native scrolling, wheel,
  * touch and keyboard all keep working. Give the area a height (or max height).
- * A vertical bar is included; add <ScrollBar orientation="horizontal" /> for
- * wide content.
+ * A vertical bar is included and content keeps to the area's width, so text
+ * wraps and truncates. For wide content set orientation="horizontal" (or
+ * "both") and add <ScrollBar orientation="horizontal" />.
  */
-function ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
+function ScrollArea({
+  className,
+  children,
+  orientation = 'vertical',
+  ...props
+}: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & {
+  /** Which way content may overflow. `vertical` keeps content to the area's width. */
+  orientation?: 'vertical' | 'horizontal' | 'both';
+}) {
   return (
-    <ScrollAreaPrimitive.Root data-slot="scroll-area" className={cn('relative overflow-hidden', className)} {...props}>
+    <ScrollAreaPrimitive.Root
+      data-slot="scroll-area"
+      data-orientation={orientation}
+      className={cn('relative overflow-hidden', className)}
+      {...props}
+    >
       {/* Focusable so keyboard users can scroll it (axe: scrollable-region-focusable). */}
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         tabIndex={0}
-        className="size-full rounded-[inherit] focus-visible:outline-offset-[-3px]"
+        className={cn(
+          'size-full rounded-[inherit] focus-visible:outline-offset-[-3px]',
+          // Radix lays the content out as a table, which grows to fit its text; as a
+          // block it keeps the viewport's width.
+          orientation === 'vertical' && '[&>div]:block!',
+        )}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

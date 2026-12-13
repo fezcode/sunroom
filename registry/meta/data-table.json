@@ -4,8 +4,16 @@
   "title": "Data table",
   "description": "A full table on TanStack Table with search, sortable headers, row selection, a column menu and pagination.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "Selection can be controlled with rowSelection and onRowSelectionChange.",
+        "New onRowClick and rowProps for rows that open something."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

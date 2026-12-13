@@ -132,4 +132,43 @@ describe('DateRangePicker', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Sprint 14 Dec – 18 Dec 2026' }));
     await expectAccessible(await screen.findByRole('dialog', { name: 'Choose dates' }));
   });
+  it('shows a footer that can pick a date or clear it', async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DatePicker
+        aria-label="Due date"
+        today={TODAY}
+        onValueChange={onValueChange}
+        footer={({ select }) => (
+          <>
+            <button type="button" onClick={() => select(TODAY)}>
+              Today
+            </button>
+            <button type="button" onClick={() => select(undefined)}>
+              Clear
+            </button>
+          </>
+        )}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Due date' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Today' }));
+    await closed();
+    expect(onValueChange).toHaveBeenLastCalledWith(TODAY);
+    expect(screen.getByRole('button', { name: 'Due date' })).toHaveTextContent('8 Dec 2026');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Due date' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Clear' }));
+    await closed();
+    expect(onValueChange).toHaveBeenLastCalledWith(undefined);
+    expect(screen.getByRole('button', { name: 'Due date' })).toHaveTextContent('Pick a date');
+  });
+
+  it('starts the week on the day asked for', async () => {
+    render(<DatePicker aria-label="Due date" today={TODAY} weekStartsOn={1} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Due date' }));
+    const dialog = await screen.findByRole('dialog');
+    // The weekday row is hidden from screen readers (each day cell names its own day).
+    expect(dialog.querySelector('thead th')).toHaveAttribute('aria-label', 'Monday');
+  });
 });

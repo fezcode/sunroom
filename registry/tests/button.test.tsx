@@ -62,4 +62,10 @@ describe('Button', () => {
     const { container } = render(<ButtonDemo />);
     await expectAccessible(container);
   });
+  it('has a ghost variant with no surface until hovered', () => {
+    render(<Button variant="ghost">More</Button>);
+    const button = screen.getByRole('button', { name: 'More' });
+    expect(button).toHaveClass('bg-transparent');
+    expect(button).toHaveClass('hover:bg-wash');
+  });
 });

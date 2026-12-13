@@ -4,8 +4,16 @@
   "title": "Date picker",
   "description": "A field that looks like an input and opens a calendar for picking a date or a range, with optional presets.",
   "category": "forms",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New footer on DatePicker for a row under the calendar, e.g. Today and Clear.",
+        "New weekStartsOn on both pickers."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

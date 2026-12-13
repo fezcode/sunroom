@@ -6,7 +6,8 @@ import { cn } from '@/lib/utils';
 
 /*
  * Buttons say what they do. Ink is the primary action; quiet sits on paper;
- * light sits on a tint or a colour field; accent uses the subtree's app colour.
+ * light sits on a tint or a colour field; accent uses the subtree's app colour;
+ * ghost has no surface until the pointer is on it (toolbars, rows, icon buttons).
  * A soft lift on hover, a small press on click, nothing more.
  */
 const buttonVariants = cva(
@@ -26,6 +27,7 @@ const buttonVariants = cva(
         quiet: 'bg-wash text-ink hover:bg-wash-strong',
         light: 'bg-panel text-ink hover:bg-sunken',
         accent: 'bg-accent text-on-ink hover:brightness-110',
+        ghost: 'bg-transparent text-ink hover:bg-wash',
         outline: 'bg-transparent text-ink shadow-[inset_0_0_0_1.5px_var(--line)] hover:bg-wash',
         danger: 'bg-danger text-on-ink hover:brightness-110',
         link: 'h-auto bg-transparent p-0 text-ink underline-offset-4 hover:translate-y-0 hover:underline',

@@ -333,7 +333,7 @@ export default function InboxBlock() {
           <ToggleGroupItem value="unread">Unread</ToggleGroupItem>
         </ToggleGroup>
       </div>
-      <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!">
+      <ScrollArea className="min-h-0 flex-1">
         {visible.length ? (
           <ul aria-label="Messages" className="grid gap-1 p-2">
             {visible.map((m) => (
@@ -439,7 +439,7 @@ export default function InboxBlock() {
         </ButtonGroup>
       </div>
 
-      <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="grid gap-5 p-5 sm:p-7">
           <h2 id={subjectId} className="text-[clamp(24px,3vw,30px)] leading-tight break-words">
             {selected.subject}

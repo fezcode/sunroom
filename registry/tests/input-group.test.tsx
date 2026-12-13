@@ -7,6 +7,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
+  InputGroupTextarea,
 } from '@/components/ui/input-group';
 import InputGroupDemo from '@/demos/input-group';
 import { expectAccessible } from '../../test/a11y';
@@ -105,5 +106,14 @@ describe('InputGroup', () => {
   it('demo has no accessibility violations', async () => {
     const { container } = render(<InputGroupDemo />);
     await expectAccessible(container);
+  });
+  it('lets a textarea keep its own height when an addon sits under it', () => {
+    render(
+      <InputGroup data-testid="box">
+        <InputGroupTextarea aria-label="Comment" />
+        <InputGroupAddon align="block-end">0 of 280</InputGroupAddon>
+      </InputGroup>,
+    );
+    expect(screen.getByTestId('box').className).toContain('has-[>[data-align=block-end]]:[&>textarea]:flex-none');
   });
 });

@@ -4,8 +4,16 @@
   "title": "Toast",
   "description": "Quiet notifications in the corner, shown with toast() from anywhere once a Toaster is on the page.",
   "category": "feedback",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "New position prop on Toaster: any corner, or top or bottom centre.",
+        "Toasts can be swiped away up or down as well as sideways."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

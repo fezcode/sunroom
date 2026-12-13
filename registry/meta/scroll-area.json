@@ -4,8 +4,16 @@
   "title": "Scroll area",
   "description": "A scrolling box with slim, rounded scrollbars for vertical and horizontal content.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-13",
+      "changes": [
+        "Content now keeps to the area's width, so text inside wraps and truncates.",
+        "New orientation prop: set \"horizontal\" or \"both\" for content that scrolls sideways (this was the old behaviour)."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

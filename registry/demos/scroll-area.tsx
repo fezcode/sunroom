@@ -53,7 +53,7 @@ export default function ScrollAreaDemo() {
         <h2 id={dropsId} className="px-4 pt-3 pb-2 text-[20px] leading-tight">
           Recent drops
         </h2>
-        <ScrollArea className="w-full rounded-control">
+        <ScrollArea orientation="horizontal" className="w-full rounded-control">
           <ul className="flex w-max gap-3 p-2 pb-4">
             {drops.map(({ name, tone }) => (
               <li

@@ -4,8 +4,15 @@
   "title": "Inbox",
   "description": "A three-pane Drops inbox with folders, a searchable message list and a reading pane that collapses to one pane on phones.",
   "category": "blocks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "changes": [
+        "Uses the scroll area's own width handling."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

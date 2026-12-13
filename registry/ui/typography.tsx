@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils';
  * headings with tight tracking, 17px Inter at a relaxed 1.7, ink links with an
  * accent underline, accent list markers, a terra rule on quotes, code on a
  * sunken chip and code blocks in ink. Everything is a descendant selector on
- * the wrapper, so no stylesheet is needed.
+ * the wrapper, so no stylesheet is needed. size="compact" is the same type at
+ * 15px with tighter spacing, for notes and comments in panels.
  *
  * H1, H2, H3, Lead and Muted are the same type as single pieces, for pages you
  * write yourself.
@@ -59,16 +60,35 @@ const prose = [
   '[&_figure]:my-7 [&_figure_img]:my-0 [&_figcaption]:mt-2.5 [&_figcaption]:text-sm [&_figcaption]:text-soft',
 ];
 
+const proseCompact = [
+  'text-[15px] leading-relaxed',
+  '[&_h1]:mb-3 [&_h1]:text-[24px] [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-[20px]',
+  '[&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-[17px] [&_h4]:mt-4 [&_h4]:text-[15px]',
+  '[&_p]:my-3 [&_ul]:my-3 [&_ol]:my-3 [&_li]:my-1',
+  '[&_blockquote]:my-4 [&_blockquote]:text-[15px] [&_pre]:my-4 [&_pre]:p-4 [&_pre]:text-[13px]',
+  '[&_table]:my-4 [&_table]:text-sm [&_hr]:my-6 [&_img]:my-4 [&_figure]:my-4',
+];
+
 function Prose({
   className,
   asChild = false,
+  size = 'default',
   ...props
 }: React.ComponentProps<'div'> & {
+  /** `compact` is 15px with tighter spacing, for notes and comments in panels. */
+  size?: 'default' | 'compact';
   /** Render your own element (e.g. an article) with prose styles. */
   asChild?: boolean;
 }) {
   const Comp = asChild ? Slot.Root : 'div';
-  return <Comp data-slot="prose" className={cn('min-w-0 max-w-full', prose, className)} {...props} />;
+  return (
+    <Comp
+      data-slot="prose"
+      data-size={size}
+      className={cn('min-w-0 max-w-full', prose, size === 'compact' && proseCompact, className)}
+      {...props}
+    />
+  );
 }
 
 function H1({ className, ...props }: React.ComponentProps<'h1'>) {

@@ -29,6 +29,8 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
         'h-11 has-[>textarea]:h-auto',
         'has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:items-stretch',
         'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:items-stretch',
+        // In a column the textarea's height is its own (rows, or a height set while typing).
+        'has-[>[data-align=block-start]]:[&>textarea]:flex-none has-[>[data-align=block-end]]:[&>textarea]:flex-none',
         'has-[>[data-align=inline-start]]:[&>input]:pl-2 has-[>[data-align=inline-end]]:[&>input]:pr-2',
         'has-[[data-slot=input-group-control]:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--accent)]',
         'has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-accent',

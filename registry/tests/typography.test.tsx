@@ -77,4 +77,15 @@ describe('Typography', () => {
     const { container } = render(<TypographyDemo />);
     await expectAccessible(container);
   });
+  it('has a compact size for notes in panels', () => {
+    render(
+      <Prose size="compact" data-testid="notes">
+        <p>Short note.</p>
+      </Prose>,
+    );
+    const notes = screen.getByTestId('notes');
+    expect(notes).toHaveAttribute('data-size', 'compact');
+    expect(notes).toHaveClass('text-[15px]');
+    expect(notes).not.toHaveClass('text-[17px]');
+  });
 });
