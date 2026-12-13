@@ -2,7 +2,7 @@
 // sunroom: copy Sunroom components into your project, shadcn-style.
 //
 //   sunroom init [--registry <url|dir>] [--yes] [--no-install]
-//   sunroom add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install]
+//   sunroom add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install] [--diff]
 //   sunroom list
 //   sunroom outdated
 //
@@ -192,6 +192,72 @@ function planFile(cfg, file, cwd, recorded, args = {}) {
   return { target, content, action: args.overwrite ? 'overwrite' : 'skip' };
 }
 
+// ------------------------------------------------------------------ diff
+/** Line diff by longest common subsequence; very large inputs fall back to a full replace. */
+function diffLines(a, b) {
+  const n = a.length;
+  const m = b.length;
+  if (n * m > 4_000_000) return [...a.map((line) => ({ op: '-', line })), ...b.map((line) => ({ op: '+', line }))];
+  // lcs[i * (m + 1) + j]: LCS length of a[i..] and b[j..].
+  const lcs = new Uint32Array((n + 1) * (m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      lcs[i * (m + 1) + j] = a[i] === b[j] ? lcs[(i + 1) * (m + 1) + j + 1] + 1 : Math.max(lcs[(i + 1) * (m + 1) + j], lcs[i * (m + 1) + j + 1]);
+  const ops = [];
+  let i = 0;
+  let j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) ops.push({ op: ' ', line: a[i++] }), j++;
+    else if (lcs[(i + 1) * (m + 1) + j] >= lcs[i * (m + 1) + j + 1]) ops.push({ op: '-', line: a[i++] });
+    else ops.push({ op: '+', line: b[j++] });
+  }
+  while (i < n) ops.push({ op: '-', line: a[i++] });
+  while (j < m) ops.push({ op: '+', line: b[j++] });
+  return ops;
+}
+
+/** Unified diff with 3 lines of context: yours (-) against the registry (+). */
+function formatDiff(target, version, ops, context = 3) {
+  const out = [c.bold(`--- ${target} (yours)`), c.bold(`+++ ${target} (registry${version ? ' ' + version : ''})`)];
+  const changed = ops.map((o, k) => (o.op !== ' ' ? k : -1)).filter((k) => k >= 0);
+  let k = 0;
+  while (k < changed.length) {
+    let start = Math.max(0, changed[k] - context);
+    let end = changed[k];
+    while (k + 1 < changed.length && changed[k + 1] - end <= context * 2 + 1) end = changed[++k];
+    end = Math.min(ops.length - 1, end + context);
+    k++;
+    // Line numbers at the hunk's start.
+    let oldLine = 1;
+    let newLine = 1;
+    for (let x = 0; x < start; x++) {
+      if (ops[x].op !== '+') oldLine++;
+      if (ops[x].op !== '-') newLine++;
+    }
+    const hunk = ops.slice(start, end + 1);
+    const oldCount = hunk.filter((o) => o.op !== '+').length;
+    const newCount = hunk.filter((o) => o.op !== '-').length;
+    out.push(c.dim(`@@ -${oldLine},${oldCount} +${newLine},${newCount} @@`));
+    for (const o of hunk) out.push(o.op === '-' ? c.red(`-${o.line}`) : o.op === '+' ? c.green(`+${o.line}`) : ` ${o.line}`);
+  }
+  return out.join('\n');
+}
+
+async function showDiff(cwd, cfg, names) {
+  const items = await resolve(cfg.registry, names);
+  for (const item of items) {
+    for (const file of item.files) {
+      const plan = planFile(cfg, file, cwd);
+      if (plan.action === 'new') say(`  ${plan.target}: ${c.dim('not installed')}`);
+      else if (plan.action === 'same') say(`  ${plan.target}: ${c.dim(`no differences (registry ${item.meta?.version ?? 'latest'})`)}`);
+      else {
+        const yours = fs.readFileSync(path.join(cwd, plan.target), 'utf8').replace(/\r\n/g, '\n');
+        say(formatDiff(plan.target, item.meta?.version, diffLines(yours.split('\n'), plan.content.split('\n'))) + '\n');
+      }
+    }
+  }
+}
+
 async function addItems(cwd, cfg, names, args) {
   const items = await resolve(cfg.registry, names);
   const installed = (cfg.installed ||= {});
@@ -286,6 +352,7 @@ async function add(cwd, args) {
     names = index.items.filter((i) => i.type === 'registry:ui' || (args.blocks && i.type === 'registry:block')).map((i) => i.name);
   }
   if (!names.length) fail('say which components to add, e.g. "sunroom add button", or use --all.');
+  if (args.diff) return showDiff(cwd, cfg, names);
   const { items, wrote } = await addItems(cwd, cfg, names, args);
   if (!args['dry-run']) saveConfig(cwd, cfg);
   say(`${c.green('✓')} ${items.length} item(s) resolved, ${wrote} file(s) ${args['dry-run'] ? 'would change' : 'written'}.`);
@@ -381,6 +448,7 @@ const help = `sunroom: Sunroom components, copied into your project.
   sunroom init [--registry <url|dir>] [--yes]   set up the theme and helpers
   sunroom add <name...> | --all [--blocks]      copy components (and blocks) in
        [--overwrite] [--dry-run] [--no-install]
+       [--diff]                                 show how your copies differ, write nothing
   sunroom list                                  show what's available
   sunroom outdated                              installed items with newer versions`;
 

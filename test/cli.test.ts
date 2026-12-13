@@ -275,3 +275,35 @@ describe('sunroom outdated', () => {
     expect(r.code).toBe(1);
   });
 });
+
+describe('sunroom add --diff', () => {
+  const plain = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
+
+  it('shows how your copy differs and writes nothing', () => {
+    const dir = installedThenMoved(registry);
+    const file = path.join(dir, SIDEBAR);
+    const original = fs.readFileSync(file, 'utf8');
+    const line = original.split('\n').find((l) => l.includes("storageKey = 'sunroom-sidebar'"))!;
+    fs.writeFileSync(file, original.replace(line, line.replace('sunroom-sidebar', 'my-sidebar')));
+    const cfg = fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8');
+    const before = fs.readFileSync(file, 'utf8');
+    const r = run(dir, 'add', 'sidebar', '--diff');
+    const out = plain(r.out);
+    expect(r.code, out).toBe(0);
+    expect(out).toContain(`--- ${SIDEBAR} (yours)`);
+    expect(out).toContain(`+++ ${SIDEBAR} (registry 1.0.1)`);
+    expect(out).toMatch(/^@@ -\d+,\d+ \+\d+,\d+ @@/m);
+    expect(out).toContain(`-${line.replace('sunroom-sidebar', 'my-sidebar')}`);
+    expect(out).toContain(`+${line}`);
+    expect(fs.readFileSync(file, 'utf8')).toBe(before);
+    expect(fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8')).toBe(cfg);
+  });
+
+  it('says when a copy is identical or not installed', () => {
+    const dir = installedThenMoved(registry);
+    expect(plain(run(dir, 'add', 'sidebar', '--diff').out)).toContain('no differences');
+    const r = plain(run(dir, 'add', 'dialog', '--diff').out);
+    expect(r).toMatch(/dialog\.tsx.*not installed/);
+    expect(fs.existsSync(path.join(dir, 'src/components/ui/dialog.tsx'))).toBe(false);
+  });
+});
