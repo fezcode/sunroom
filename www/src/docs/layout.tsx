@@ -11,12 +11,14 @@ import { Logo } from '@/components/ui/mark';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { blockItems, components } from '../catalog';
+import { CLI_VERSION } from '../site';
 
 export const GUIDES = [
   ['docs', 'Introduction'],
   ['docs/installation', 'Installation'],
   ['docs/theming', 'Theming'],
   ['docs/cli', 'CLI'],
+  ['docs/changelog', 'Changelog'],
 ] as const;
 
 export function go(route: string) {
@@ -144,6 +146,7 @@ export function Header({ current, onSearch }: { current: string; onSearch: () =>
     ['components', 'Components'],
     ['blocks', 'Blocks'],
     ['docs/theming', 'Theming'],
+    ['docs/changelog', 'Changelog'],
   ] as const;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
@@ -171,7 +174,8 @@ export function Header({ current, onSearch }: { current: string; onSearch: () =>
         </Logo>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map(([route, label]) => {
-            const active = route === 'docs/theming' ? current === route : section === route && current !== 'docs/theming';
+            const pinned = route === 'docs/theming' || route === 'docs/changelog';
+            const active = pinned ? current === route : section === route && current !== 'docs/theming' && current !== 'docs/changelog';
             return (
               <a
                 key={route}
@@ -199,7 +203,7 @@ export function Header({ current, onSearch }: { current: string; onSearch: () =>
             <Kbd className="ml-auto hidden sm:inline-flex">Ctrl K</Kbd>
           </button>
           <Badge variant="sage" className="hidden sm:inline-flex">
-            v0.1
+            v{CLI_VERSION}
           </Badge>
         </div>
       </div>

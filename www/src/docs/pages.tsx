@@ -20,10 +20,12 @@ import { cn } from '@/lib/utils';
 import {
   blockItems,
   CATEGORY_LABEL,
+  changelogByDate,
   components,
   demoFor,
   demoSourceFor,
   exportsOf,
+  formatDate,
   items,
   libraryLinks,
   sourceFor,
@@ -32,7 +34,7 @@ import {
 } from '../catalog';
 import { CodeBlock, CommandTabs } from './code';
 import { DocsShell } from './layout';
-import { CLI, REGISTRY, REPO } from '../site';
+import { CLI, CLI_VERSION, REGISTRY, REPO } from '../site';
 
 // ------------------------------------------------------------------ pieces
 function PageHeader({
@@ -79,6 +81,38 @@ function Section({ id, title, children }: { id: string; title: string; children:
       </h2>
       {children}
     </section>
+  );
+}
+
+/** The version badge and last update, for an item's page header. */
+function VersionBadge({ item }: { item: Meta }) {
+  return (
+    <>
+      <Badge variant="accent">v{item.version}</Badge>
+      <span className="self-center text-sm text-soft">Updated {formatDate(item.changelog[0]!.date)}</span>
+    </>
+  );
+}
+
+function ChangelogSection({ item }: { item: Meta }) {
+  return (
+    <Section id="changelog" title="Changelog">
+      <ol className="flex flex-col gap-5">
+        {item.changelog.map((e) => (
+          <li key={e.version} className="flex flex-col gap-1.5">
+            <p className="flex flex-wrap items-baseline gap-x-3">
+              <span className="font-semibold">{e.version}</span>
+              <span className="text-sm text-soft">{formatDate(e.date)}</span>
+            </p>
+            <ul className="ml-5 list-disc text-[15px] text-ink marker:text-soft">
+              {e.changes.map((ch) => (
+                <li key={ch}>{ch}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }
 
@@ -346,13 +380,17 @@ export function CliPage() {
     ['sunroom init', 'Write sunroom.json, add the theme and utilities, wire the theme into your CSS after Tailwind.'],
     ['sunroom add <name...>', 'Copy components in, with everything they depend on.'],
     ['sunroom add --all', 'Every component. Add --blocks for the page blocks too.'],
-    ['sunroom list', 'Show what the registry offers, by category.'],
+    ['sunroom list', 'Show what the registry offers, by category, with versions.'],
+    ['sunroom outdated', 'List installed items with newer versions, what changed, and whether you edited them.'],
+    ['sunroom add <name> --diff', 'Show how your copy differs from the registry. Writes nothing.'],
   ];
   const flags: [string, string][] = [
     ['--registry <url|dir>', 'Where components come from (init). A URL or a local folder.'],
     ['--overwrite', 'Replace files you have changed. Without it, edited files are skipped.'],
     ['--dry-run', 'Show what would be written and installed, change nothing.'],
     ['--no-install', 'Write files but leave package installs to you.'],
+    ['--diff', 'With add: show how your copies differ from the registry, change nothing.'],
+    ['--yes', 'With init: replace the settings in an existing sunroom.json (what you installed is kept).'],
     ['--cwd <dir>', 'Run in another folder.'],
   ];
   const table = (data: [string, string][], head: [string, string]) => (
@@ -378,7 +416,7 @@ export function CliPage() {
     </div>
   );
   return (
-    <DocsShell current="docs/cli" toc={[['commands', 'Commands'], ['flags', 'Flags'], ['config', 'sunroom.json']]}>
+    <DocsShell current="docs/cli" toc={[['commands', 'Commands'], ['updates', 'Updates'], ['flags', 'Flags'], ['config', 'sunroom.json']]}>
       <PageHeader trail={[['Docs', 'docs'], ['CLI']]} title="CLI" description="Copy components and blocks into your project. It never overwrites your changes unless you ask." />
       <Section id="commands" title="Commands">
         <P>
@@ -387,13 +425,77 @@ export function CliPage() {
         </P>
         {table(rows, ['Command', 'What it does'])}
       </Section>
+      <Section id="updates" title="Updates">
+        <P>
+          Every component has its own version and changelog. The CLI remembers what it installed in sunroom.json, so{' '}
+          <Code>sunroom outdated</Code> can tell you which components have newer versions, what changed, and whether you edited your copy.
+        </P>
+        <P>
+          Running <Code>sunroom add</Code> again updates files you never changed. Files you changed are skipped: compare them with{' '}
+          <Code>sunroom add &lt;name&gt; --diff</Code>, then replace them with <Code>--overwrite</Code> or carry the change over by hand.
+        </P>
+        <P>This is version {CLI_VERSION} of the CLI. Its version is separate from the components' versions.</P>
+      </Section>
       <Section id="flags" title="Flags">{table(flags, ['Flag', 'Meaning'])}</Section>
       <Section id="config" title="sunroom.json">
         <CodeBlock
           title="sunroom.json"
-          code={`{\n  "registry": "https://your-registry/r",\n  "importStyle": "relative",\n  "css": "src/index.css",\n  "paths": {\n    "components": "src/components/ui",\n    "lib": "src/lib",\n    "hooks": "src/hooks",\n    "blocks": "src/components/blocks",\n    "styles": "src/styles"\n  }\n}`}
+          code={`{\n  "registry": "https://your-registry/r",\n  "importStyle": "relative",\n  "css": "src/index.css",\n  "paths": {\n    "components": "src/components/ui",\n    "lib": "src/lib",\n    "hooks": "src/hooks",\n    "blocks": "src/components/blocks",\n    "styles": "src/styles"\n  },\n  "installed": {\n    "button": {\n      "version": "1.0.0",\n      "files": { "src/components/ui/button.tsx": "<sha256 of the file as installed>" }\n    }\n  }\n}`}
         />
       </Section>
+    </DocsShell>
+  );
+}
+
+/** An item's name, linked to its page when it has one (the theme and utils don't). */
+function ItemLink({ item }: { item: Meta }) {
+  if (item.type !== 'ui' && item.type !== 'block') return <span className="font-medium">{item.title}</span>;
+  return (
+    <a href={`#/${item.type === 'block' ? 'blocks' : 'components'}/${item.name}`} className="font-medium">
+      {item.title}
+    </a>
+  );
+}
+
+export function ChangelogPage() {
+  const days = changelogByDate();
+  return (
+    <DocsShell current="docs/changelog" toc={days.slice(0, 12).map(({ date }): [string, string] => [`d-${date}`, formatDate(date)])}>
+      <PageHeader
+        trail={[['Docs', 'docs'], ['Changelog']]}
+        title="Changelog"
+        description={`What changed in each component, newest first. The CLI's own version is v${CLI_VERSION}.`}
+      />
+      {days.map(({ date, entries }) => {
+        // "First release." on the same day reads better as one line.
+        const firsts = entries.filter((e) => e.changes.length === 1 && e.changes[0] === 'First release.');
+        const rest = entries.filter((e) => !firsts.includes(e));
+        return (
+          <Section key={date} id={`d-${date}`} title={formatDate(date)}>
+            <ul className="flex flex-col gap-2 text-[15px]">
+              {rest.flatMap(({ item, version, changes }) =>
+                changes.map((ch) => (
+                  <li key={`${item.name}-${version}-${ch}`}>
+                    <ItemLink item={item} /> <span className="text-soft">{version}</span>: {ch}
+                  </li>
+                )),
+              )}
+              {firsts.length > 0 && (
+                <li>
+                  First release of {firsts.length} items:{' '}
+                  {firsts.map(({ item }, i) => (
+                    <React.Fragment key={item.name}>
+                      {i > 0 && ', '}
+                      <ItemLink item={item} />
+                    </React.Fragment>
+                  ))}
+                  .
+                </li>
+              )}
+            </ul>
+          </Section>
+        );
+      })}
     </DocsShell>
   );
 }
@@ -455,10 +557,12 @@ export function ComponentPage({ item }: { item: Meta }) {
         ['installation', 'Installation'],
         ['usage', 'Usage'],
         ['api', 'API reference'],
+        ['changelog', 'Changelog'],
       ]}
     >
       <PageHeader trail={[['Docs', 'docs'], ['Components', 'components'], [item.title]]} title={item.title} description={item.description}>
         <div className="flex flex-wrap gap-2">
+          <VersionBadge item={item} />
           <Badge variant="neutral">{CATEGORY_LABEL[item.category] ?? item.category}</Badge>
           {libraryLinks(item).map(([label, href]) => (
             <Badge key={label} variant="neutral" asChild>
@@ -561,6 +665,8 @@ export function ComponentPage({ item }: { item: Meta }) {
         )}
       </Section>
 
+      <ChangelogSection item={item} />
+
       <PrevNext list={components} current={item.name} base="components" />
     </DocsShell>
   );
@@ -634,7 +740,11 @@ export function BlockPage({ item }: { item: Meta }) {
   return (
     // No 'On this page' column: the preview gets the full width, so 'Desktop' is a real desktop width.
     <DocsShell current={`blocks/${item.name}`}>
-      <PageHeader trail={[['Docs', 'docs'], ['Blocks', 'blocks'], [item.title]]} title={item.title} description={item.description} />
+      <PageHeader trail={[['Docs', 'docs'], ['Blocks', 'blocks'], [item.title]]} title={item.title} description={item.description}>
+        <div className="flex flex-wrap gap-2">
+          <VersionBadge item={item} />
+        </div>
+      </PageHeader>
       <section aria-labelledby="preview" className="scroll-mt-24">
         <h2 id="preview" className="sr-only">
           Preview
@@ -650,6 +760,7 @@ export function BlockPage({ item }: { item: Meta }) {
       <Section id="code" title="Code">
         <CodeBlock title={`components/blocks/${item.name}.tsx`} code={sourceFor(item.files[0]!)} collapsible />
       </Section>
+      <ChangelogSection item={item} />
       <PrevNext list={blockItems} current={item.name} base="blocks" />
     </DocsShell>
   );

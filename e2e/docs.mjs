@@ -37,6 +37,7 @@ const routes = [
   'docs/installation',
   'docs/theming',
   'docs/cli',
+  'docs/changelog',
   'components',
   'blocks',
   ...metas.filter((m) => m.type === 'ui').map((m) => `components/${m.name}`),
@@ -62,6 +63,17 @@ try {
     await new Promise((r) => setTimeout(r, 300));
     const h1 = await page.$eval('main h1', (e) => e.textContent).catch(() => null);
     if (!h1) problems.push(`${route}: no page heading`);
+
+    // Versions: every component and block page shows its version and history.
+    if (/^(components|blocks)\//.test(route)) {
+      const header = await page.$eval('main header', (h) => h.innerText).catch(() => '');
+      if (!/\bv\d+\.\d+\.\d+\b/.test(header)) problems.push(`${route}: no version in the page header`);
+      if (!(await page.$('#changelog'))) problems.push(`${route}: no changelog section`);
+    }
+    if (route === 'docs/changelog') {
+      const ok = await page.evaluate(() => Boolean(document.querySelector('main a[href="#/components/sidebar"]')) && document.querySelector('main').textContent.includes('1.0.1'));
+      if (!ok) problems.push(`${route}: does not list the sidebar's 1.0.1`);
+    }
 
     if (route.startsWith('components/')) {
       const demo = await page.$eval('[data-testid="demo"]', (d) => d.querySelector('*') !== null).catch(() => false);

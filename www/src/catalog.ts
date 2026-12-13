@@ -3,12 +3,16 @@
 // as soon as its files exist.
 import type { ComponentType } from 'react';
 
+export type ChangelogEntry = { version: string; date: string; changes: string[] };
+
 export type Meta = {
   name: string;
   type: 'ui' | 'lib' | 'hook' | 'style' | 'block';
   title: string;
   description: string;
   category: string;
+  version: string;
+  changelog: ChangelogEntry[];
   dependencies: string[];
   registryDependencies: string[];
   files: string[];
@@ -47,6 +51,24 @@ export const items: Meta[] = Object.values(metas).sort(
 /** Components only, A to Z: the order of the sidebar and of previous/next. */
 export const components = items.filter((i) => i.type === 'ui').sort((a, b) => a.title.localeCompare(b.title));
 export const blockItems = items.filter((i) => i.type === 'block').sort((a, b) => a.title.localeCompare(b.title));
+
+/** "2026-12-12" -> "12 Dec 2026". */
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y!, m! - 1, d!)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+/** Every item's changelog entries, grouped by date (newest first), items A to Z within a date. */
+export function changelogByDate(): { date: string; entries: { item: Meta; version: string; changes: string[] }[] }[] {
+  const byDate = new Map<string, { item: Meta; version: string; changes: string[] }[]>();
+  for (const item of [...items].sort((a, b) => a.title.localeCompare(b.title))) {
+    for (const e of item.changelog) {
+      if (!byDate.has(e.date)) byDate.set(e.date, []);
+      byDate.get(e.date)!.push({ item, version: e.version, changes: e.changes });
+    }
+  }
+  return [...byDate.entries()].sort(([a], [b]) => b.localeCompare(a)).map(([date, entries]) => ({ date, entries }));
+}
 
 export function demoFor(name: string): ComponentType | null {
   return demos[`../../registry/demos/${name}.tsx`]?.default ?? blocks[`../../registry/blocks/${name}.tsx`]?.default ?? null;

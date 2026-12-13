@@ -6,6 +6,7 @@ import { Header, Search, sidebarState } from './docs/layout';
 import {
   BlockPage,
   BlocksIndexPage,
+  ChangelogPage,
   CliPage,
   ComponentPage,
   ComponentsIndexPage,
@@ -48,6 +49,7 @@ function Page({ route }: { route: string }) {
   if (section === 'docs' && name === 'installation') return <InstallationPage />;
   if (section === 'docs' && name === 'theming') return <ThemingPage />;
   if (section === 'docs' && name === 'cli') return <CliPage />;
+  if (section === 'docs' && name === 'changelog') return <ChangelogPage />;
   if (section === 'components' && !name) return <ComponentsIndexPage />;
   if (section === 'blocks' && !name) return <BlocksIndexPage />;
   const component = components.find((c) => c.name === name);
