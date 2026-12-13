@@ -49,6 +49,11 @@ copied into projects as source by the `sunroom` CLI (or `npx shadcn add <url>`).
   "title": "Select",
   "description": "One sentence, plain, sentence case.",
   "category": "forms",
+  "version": "1.0.1",
+  "changelog": [
+    { "version": "1.0.1", "date": "2026-12-12", "changes": ["What a user would notice, one line each."] },
+    { "version": "1.0.0", "date": "2026-12-09", "changes": ["First release."] }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/select.tsx"]
@@ -58,6 +63,24 @@ copied into projects as source by the `sunroom` CLI (or `npx shadcn add <url>`).
 Categories: `sunroom` (signature pieces), `actions`, `forms`, `data`, `display`, `layout`, `overlays`, `navigation`, `feedback`, `blocks`.
 `dependencies` must list exactly the npm packages the file imports (not react); `registryDependencies` exactly the
 `@/components/ui/*` and `@/lib/utils` (as `utils`) it imports. `npm run test:registry` enforces this.
+
+## Versions
+
+Every registry item (component, block, theme, utils) has its own semver `version` and a `changelog`, newest first.
+When you change an item's files, bump its version and add an entry at the top of its changelog, dated today:
+
+- **patch** (1.0.1): fixes and visual polish;
+- **minor** (1.1.0): new props, parts or variants that don't break existing use;
+- **major** (2.0.0): anything that breaks existing use: renamed or removed props, parts or data-slots, or defaults
+  that change behaviour.
+
+Changelog lines say what a user would notice, in plain sentence case; not refactors. Demos and tests need no bump.
+`registry/versions.lock.json` records each item's version and a hash of its files; `npm run build:registry` updates
+it and `npm run test:registry` fails when an item's files changed but its version didn't (against the lock as last
+committed, so one bump covers any number of edits before the commit). A new item starts at 1.0.0 with
+`"changes": ["First release."]`.
+
+The CLI's own version (root `package.json`) is separate: bump it only when `cli/` changes.
 
 ## Blocks
 

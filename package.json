@@ -1,6 +1,6 @@
 {
   "name": "sunroom",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Sunroom: copy-in React components in the style of fezcode.studio, shadcn-style.",
   "type": "module",

@@ -18,8 +18,14 @@ npx sunroom list                     # what's available, by category
 ```
 
 Imports are rewritten to your `@/` alias if your tsconfig has one, otherwise to relative paths, so
-no alias setup is needed. Running `add` again never overwrites files you've edited unless you pass
-`--overwrite`.
+no alias setup is needed.
+
+## Updates
+
+Every component has its own version and changelog. The CLI remembers what it installed in
+`sunroom.json`, so `sunroom outdated` can list what has a newer version, what changed, and whether you
+edited your copy. Running `add` again updates files you never edited; files you edited are skipped
+unless you pass `--overwrite`, so look at `sunroom add <name> --diff` first.
 
 ## Commands
 
@@ -28,7 +34,8 @@ no alias setup is needed. Running `add` again never overwrites files you've edit
 | `sunroom init` | Writes `sunroom.json`, adds the theme and `cn()`, imports the theme after Tailwind and installs the fonts. |
 | `sunroom add <name...>` | Copies components in, with everything they depend on, and installs their npm packages. |
 | `sunroom add --all` | Every component. Add `--blocks` for whole pages too. |
-| `sunroom list` | Shows what the registry offers. |
+| `sunroom list` | Shows what the registry offers, with versions. |
+| `sunroom outdated` | Lists installed items with newer versions, what changed, and whether you edited them. Writes nothing. |
 
 ## Flags
 
@@ -37,8 +44,9 @@ no alias setup is needed. Running `add` again never overwrites files you've edit
 | `--registry <url\|dir>` | Where components come from (`init`). A URL or a local folder. |
 | `--overwrite` | Replace files you have changed. Without it, edited files are skipped. |
 | `--dry-run` | Show what would be written and installed, change nothing. |
+| `--diff` | With `add`: show how your copies differ from the registry, change nothing. |
 | `--no-install` | Write files but leave package installs to you. |
-| `--yes` | Replace an existing `sunroom.json` (`init`). |
+| `--yes` | Replace the settings in an existing `sunroom.json` (`init`); what you installed is kept. |
 | `--cwd <dir>` | Run in another folder. |
 
 Components are fetched from `https://fezcode.com/sunroom/r` unless `sunroom.json` or the

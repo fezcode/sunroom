@@ -51,6 +51,20 @@ so no alias setup is needed. Re-running `add` never overwrites your edits unless
 
 With the official CLI: `npx shadcn@latest add https://fezcode.com/sunroom/r/button.json`.
 
+## Versions
+
+Each component, block, the theme and the utils have their own version and changelog, shown on their docs page
+and gathered on the [changelog page](https://fezcode.com/sunroom/#/docs/changelog). The CLI remembers what it
+installed in `sunroom.json`, so:
+
+```bash
+npx sunroom outdated            # what has a newer version, what changed, and whether you edited your copy
+npx sunroom add sidebar --diff  # how your copy differs from the registry; writes nothing
+npx sunroom add sidebar         # updates files you never edited; edited ones need --overwrite
+```
+
+The CLI's npm version is separate from the components' versions.
+
 ## Hosting
 
 `.github/workflows/pages.yml` checks everything (types, tests, registry), builds the docs with
@@ -61,8 +75,8 @@ the fezcode account it is served under the account's custom domain, fezcode.com.
 ## Releasing the CLI
 
 The CLI is published to npm as [`sunroom`](https://www.npmjs.com/package/sunroom). Components don't
-need a release: the CLI fetches them from the registry, so a push to `main` is enough. Publish only
-when `cli/` changes:
+need a release: the CLI fetches them from the registry, so a push to `main` is enough (bump the
+changed items' versions; see AGENTS.md). Publish only when `cli/` changes:
 
 1. Bump `version` in `package.json` (the CLI package takes its version from there).
 2. Run `npm run publish:cli` in your own terminal. It builds the site and the tarball, then publishes
