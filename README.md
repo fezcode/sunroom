@@ -14,7 +14,7 @@ project as source you own, not installed as a dependency.
 
 ## What's in it
 
-**65 components**
+**66 components**
 
 - **Sunroom:** arrive, flow, mark (and logo), marquee (and strip), shapes, tile, window
 - **Actions:** button, button group, chip
@@ -23,7 +23,7 @@ project as source you own, not installed as a dependency.
 - **Data and display:** accordion, aspect ratio, avatar, badge, card, carousel, chart (Recharts), collapsible,
   data table (TanStack Table: sort, filter, select, columns, pages), empty, item, kbd, resizable, scroll area,
   separator, stat, table, typography (prose)
-- **Overlays:** context menu, dialog, drawer, dropdown menu, hover card, popover, sheet, tooltip
+- **Overlays:** alert dialog, context menu, dialog, drawer, dropdown menu, hover card, popover, sheet, tooltip
 - **Navigation:** breadcrumb, command (palette), menubar, navigation menu, pagination, sidebar, tabs
 - **Feedback:** alert, progress, skeleton, spinner, toast
 
