@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const CONFIG = 'sunroom.json';
 const DEFAULT_REGISTRY = process.env.SUNROOM_REGISTRY || 'https://fezcode.com/sunroom/r';
@@ -108,6 +109,13 @@ function detectPackageManager(cwd) {
   return 'npm';
 }
 
+/** sha256 of a file's text, line endings normalised (a CRLF checkout is not an edit). */
+const hashText = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
+
+function saveConfig(cwd, cfg) {
+  fs.writeFileSync(path.join(cwd, CONFIG), JSON.stringify(cfg, null, 2) + '\n');
+}
+
 function loadConfig(cwd) {
   const file = path.join(cwd, CONFIG);
   if (!fs.existsSync(file)) fail(`no ${CONFIG} here. Run "sunroom init" first.`);
@@ -167,31 +175,53 @@ function install(cwd, pkgs, args) {
   if (r.status !== 0) fail(`${pm} ${verb} failed`);
 }
 
+/**
+ * What installing one registry file would do. "update" means the file is
+ * unchanged since sunroom wrote it (its hash matches the record), so it can be
+ * replaced without --overwrite.
+ */
+function planFile(cfg, file, cwd, recorded, args = {}) {
+  const target = targetFor(cfg, file);
+  const content = rewriteImports(cfg, file.content, target);
+  const abs = path.join(cwd, target);
+  if (!fs.existsSync(abs)) return { target, content, action: 'new' };
+  const current = fs.readFileSync(abs, 'utf8');
+  if (current.replace(/\r\n/g, '\n') === content) return { target, content, action: 'same' };
+  if (recorded && hashText(current) === recorded) return { target, content, action: 'update' };
+  return { target, content, action: args.overwrite ? 'overwrite' : 'skip' };
+}
+
 async function addItems(cwd, cfg, names, args) {
   const items = await resolve(cfg.registry, names);
+  const installed = (cfg.installed ||= {});
   const pkgs = [];
   let wrote = 0;
   for (const item of items) {
+    const before = installed[item.name];
+    const version = item.meta?.version;
+    const files = {};
+    let complete = true;
+    let updated = false;
     for (const file of item.files) {
-      const target = targetFor(cfg, file);
-      const abs = path.join(cwd, target);
-      const content = rewriteImports(cfg, file.content, target);
-      if (fs.existsSync(abs)) {
-        const same = fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') === content;
-        if (same) continue;
-        if (!args.overwrite) {
-          say(`  ${c.yellow('skip')} ${target} ${c.dim('(exists, differs; --overwrite to replace)')}`);
-          continue;
-        }
+      const plan = planFile(cfg, file, cwd, before?.files?.[targetFor(cfg, file)], args);
+      if (plan.action === 'skip') {
+        complete = false;
+        say(`  ${c.yellow('skip')} ${plan.target} ${c.dim(`(you changed it; see the changes with "sunroom add ${item.name} --diff", replace with --overwrite)`)}`);
+        continue;
       }
-      if (args['dry-run']) say(`  ${c.dim('would write')} ${target}`);
+      files[plan.target] = hashText(plan.content);
+      if (plan.action === 'same') continue;
+      if (plan.action === 'update') updated = true;
+      if (args['dry-run']) say(`  ${c.dim(`would ${plan.action === 'new' ? 'write' : plan.action}`)} ${plan.target}`);
       else {
-        fs.mkdirSync(path.dirname(abs), { recursive: true });
-        fs.writeFileSync(abs, content);
-        say(`  ${c.green('write')} ${target}`);
+        fs.mkdirSync(path.dirname(path.join(cwd, plan.target)), { recursive: true });
+        fs.writeFileSync(path.join(cwd, plan.target), plan.content);
+        say(`  ${c.green(plan.action === 'new' ? 'write' : plan.action)} ${plan.target}`);
       }
       wrote++;
     }
+    if (updated) say(`  ${c.green('update')} ${item.name} ${before?.version ?? '?'} -> ${version ?? '?'}`);
+    if (complete) installed[item.name] = version ? { version, files } : { files };
     pkgs.push(...(item.dependencies || []));
   }
   install(cwd, pkgs, args);
@@ -218,11 +248,17 @@ async function init(cwd, args) {
     },
   };
   const file = path.join(cwd, CONFIG);
-  if (fs.existsSync(file) && !args.yes && !args.overwrite) fail(`${CONFIG} already exists (use --yes to replace it).`);
-  fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n');
+  if (fs.existsSync(file)) {
+    if (!args.yes && !args.overwrite) fail(`${CONFIG} already exists (use --yes to replace its settings).`);
+    // New settings, but keep what was installed and anything else in the file.
+    const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+    Object.assign(cfg, { ...old, ...cfg, installed: old.installed ?? {} });
+  }
+  if (!args['dry-run']) saveConfig(cwd, cfg);
   say(`${c.green('✓')} wrote ${CONFIG} ${c.dim(`(imports: ${cfg.importStyle}, registry: ${cfg.registry})`)}`);
 
-  await addItems(cwd, cfg, ['theme', 'utils'], { ...args, overwrite: true });
+  await addItems(cwd, cfg, ['theme', 'utils'], args);
+  if (!args['dry-run']) saveConfig(cwd, cfg);
 
   // Wire the theme into the stylesheet, after Tailwind.
   const cssAbs = path.join(cwd, css);
@@ -250,6 +286,7 @@ async function add(cwd, args) {
   }
   if (!names.length) fail('say which components to add, e.g. "sunroom add button", or use --all.');
   const { items, wrote } = await addItems(cwd, cfg, names, args);
+  if (!args['dry-run']) saveConfig(cwd, cfg);
   say(`${c.green('✓')} ${items.length} item(s) resolved, ${wrote} file(s) ${args['dry-run'] ? 'would change' : 'written'}.`);
 }
 
@@ -262,7 +299,7 @@ async function list(cwd) {
   for (const i of index.items) (groups[i.meta?.category || 'other'] ||= []).push(i);
   for (const [cat, items] of Object.entries(groups)) {
     say(c.bold(cat));
-    for (const i of items) say(`  ${i.name.padEnd(16)} ${c.dim(i.description)}`);
+    for (const i of items) say(`  ${i.name.padEnd(16)} ${(i.meta?.version ?? '').padEnd(8)} ${c.dim(i.description)}`);
   }
 }
 

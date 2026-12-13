@@ -112,3 +112,99 @@ describe('sunroom CLI', () => {
     expect(r.stderr + r.stdout).toContain('not a package name');
   });
 });
+
+// ------------------------------------------------------------------ versions
+const sha = (text: string) => require('node:crypto').createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
+const readCfg = (dir: string) => JSON.parse(fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8'));
+const writeCfg = (dir: string, cfg: unknown) => fs.writeFileSync(path.join(dir, 'sunroom.json'), JSON.stringify(cfg, null, 2) + '\n');
+const SIDEBAR = 'src/components/ui/sidebar.tsx';
+
+/** A copy of the built registry that a test can change. */
+function registryCopy(edit?: (dir: string) => void) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sunroom-reg-'));
+  for (const f of fs.readdirSync(registry)) fs.copyFileSync(path.join(registry, f), path.join(dir, f));
+  edit?.(dir);
+  return dir;
+}
+/** Sidebar 1.0.2 with one extra line and a changelog entry. */
+function bumpSidebar(dir: string, changes = ['Wider rail.']) {
+  const file = path.join(dir, 'sidebar.json');
+  const item = JSON.parse(fs.readFileSync(file, 'utf8'));
+  item.files[0].content += '// 1.0.2\n';
+  item.meta.version = '1.0.2';
+  item.meta.changelog.unshift({ version: '1.0.2', date: '2026-12-13', changes });
+  fs.writeFileSync(file, JSON.stringify(item));
+}
+/** A project with sidebar installed from the real registry, then pointed at `next`. */
+function installedThenMoved(next: string) {
+  const dir = project(false);
+  run(dir, 'init', '--registry', registry);
+  run(dir, 'add', 'sidebar');
+  writeCfg(dir, { ...readCfg(dir), registry: next });
+  return dir;
+}
+
+describe('sunroom CLI versions', () => {
+  it('records what add installs', () => {
+    const dir = project(false);
+    run(dir, 'init', '--registry', registry);
+    expect(run(dir, 'add', 'sidebar').code).toBe(0);
+    const { installed } = readCfg(dir);
+    expect(installed.sidebar.version).toBe('1.0.1');
+    expect(installed.sidebar.files[SIDEBAR]).toBe(sha(fs.readFileSync(path.join(dir, SIDEBAR), 'utf8')));
+    expect(installed.button).toBeDefined();
+  });
+
+  it('updates an unedited file without --overwrite', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    const r = run(dir, 'add', 'sidebar');
+    expect(r.code, r.out).toBe(0);
+    expect(r.out).toMatch(/update.*sidebar.*1\.0\.1.*1\.0\.2/);
+    expect(fs.readFileSync(path.join(dir, SIDEBAR), 'utf8')).toContain('// 1.0.2');
+    expect(readCfg(dir).installed.sidebar.version).toBe('1.0.2');
+  });
+
+  it('skips an edited file and keeps its record', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    fs.appendFileSync(path.join(dir, SIDEBAR), '// mine\n');
+    const r = run(dir, 'add', 'sidebar');
+    expect(r.out).toContain('skip');
+    expect(r.out).toContain('--diff');
+    expect(fs.readFileSync(path.join(dir, SIDEBAR), 'utf8')).toContain('// mine');
+    expect(readCfg(dir).installed.sidebar.version).toBe('1.0.1');
+  });
+
+  it('treats CRLF copies as unedited', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    const file = path.join(dir, SIDEBAR);
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\n/g, '\r\n'));
+    expect(run(dir, 'add', 'sidebar').out).toMatch(/update/);
+    expect(fs.readFileSync(file, 'utf8')).toContain('// 1.0.2');
+  });
+
+  it('dry-run writes nothing, not even sunroom.json', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    const before = fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8');
+    run(dir, 'add', 'sidebar', '--dry-run');
+    expect(fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8')).toBe(before);
+    expect(fs.readFileSync(path.join(dir, SIDEBAR), 'utf8')).not.toContain('// 1.0.2');
+  });
+
+  it('init again keeps the record and respects edits', () => {
+    const dir = project(false);
+    run(dir, 'init', '--registry', registry);
+    run(dir, 'add', 'button');
+    const css = path.join(dir, 'src/styles/sunroom.css');
+    fs.appendFileSync(css, '/* mine */\n');
+    const r = run(dir, 'init', '--yes', '--registry', registry);
+    expect(r.code, r.out).toBe(0);
+    expect(readCfg(dir).installed.button).toBeDefined();
+    expect(fs.readFileSync(css, 'utf8')).toContain('/* mine */');
+    expect(r.out).toContain('skip');
+  });
+
+  it('list shows versions', () => {
+    const r = spawnSync(process.execPath, [cli, 'list'], { encoding: 'utf8', env: { ...process.env, SUNROOM_REGISTRY: registry }, cwd: os.tmpdir() });
+    expect(r.stdout).toMatch(/sidebar\s.*1\.0\.1/);
+  });
+});
