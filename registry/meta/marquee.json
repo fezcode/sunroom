@@ -4,6 +4,19 @@
   "title": "Marquee",
   "description": "The dark strip with an endlessly scrolling row of big words and shape bullets, paused on hover and still under reduced motion.",
   "category": "sunroom",
+  "version": "1.0.1",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-12",
+      "changes": ["Words no longer lose the bottoms of letters like g and y under the fade."]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/marquee.tsx"]

@@ -4,6 +4,14 @@
   "title": "Popover",
   "description": "A small white card that floats next to its trigger and closes on Escape or a click outside.",
   "category": "overlays",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/popover.tsx"]

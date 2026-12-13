@@ -4,6 +4,14 @@
   "title": "Item",
   "description": "A list row with media, a title, a line of detail and actions, for settings and lists.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils", "separator"],
   "files": ["ui/item.tsx"]

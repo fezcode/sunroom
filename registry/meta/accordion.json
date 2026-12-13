@@ -4,6 +4,14 @@
   "title": "Accordion",
   "description": "Rows of questions that open one answer at a time, or several, with a caret that turns.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/accordion.tsx"]

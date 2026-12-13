@@ -4,6 +4,14 @@
   "title": "Tabs",
   "description": "Chip-style tabs on a soft wash, with the active one lifted as a white pill.",
   "category": "navigation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/tabs.tsx"]

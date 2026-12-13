@@ -4,6 +4,14 @@
   "title": "Dialog",
   "description": "A modal sheet with a veil, focus trap, Escape to close and focus return.",
   "category": "overlays",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/dialog.tsx"]

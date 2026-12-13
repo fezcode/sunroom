@@ -4,6 +4,14 @@
   "title": "Arrive",
   "description": "A wrapper that eases its content in the first time it scrolls into view, visible at once under reduced motion.",
   "category": "sunroom",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/arrive.tsx"]

@@ -4,6 +4,14 @@
   "title": "Pricing page",
   "description": "A pricing page with a monthly or yearly switch, three plans, a comparison table, questions and a closing call to action.",
   "category": "blocks",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["@phosphor-icons/react"],
   "registryDependencies": ["accordion", "arrive", "badge", "button", "card", "chip", "flow", "mark", "sheet", "table", "toggle-group", "utils"],
   "files": ["blocks/pricing.tsx"]

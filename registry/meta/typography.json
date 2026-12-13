@@ -4,6 +4,14 @@
   "title": "Typography",
   "description": "A Prose wrapper that styles rendered Markdown in Sunroom, plus heading, lead and muted text pieces.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/typography.tsx"]

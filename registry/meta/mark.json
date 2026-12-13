@@ -4,6 +4,14 @@
   "title": "Mark",
   "description": "The logo mark, a block that slowly morphs shape and colour, and a Logo that pairs it with a wordmark.",
   "category": "sunroom",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/mark.tsx"]

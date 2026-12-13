@@ -4,6 +4,14 @@
   "title": "Sign in",
   "description": "A split sign-in page with a Flow surface beside a white card, password visibility toggle and invitation-only note.",
   "category": "blocks",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["react-hook-form", "@hookform/resolvers", "zod", "@phosphor-icons/react"],
   "registryDependencies": ["button", "card", "checkbox", "flow", "form", "input", "input-group", "mark", "spinner"],
   "files": ["blocks/sign-in.tsx"]

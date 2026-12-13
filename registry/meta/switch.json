@@ -4,6 +4,14 @@
   "title": "Switch",
   "description": "An on/off toggle that fills with the accent colour.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/switch.tsx"]

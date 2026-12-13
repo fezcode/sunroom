@@ -4,6 +4,14 @@
   "title": "Field",
   "description": "A form field with a label, hint and error that wires ids and aria attributes to its control.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils", "label"],
   "files": ["ui/field.tsx"]

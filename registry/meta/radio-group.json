@@ -4,6 +4,14 @@
   "title": "Radio group",
   "description": "One choice from a short list, with round radios that fill with the accent.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/radio-group.tsx"]

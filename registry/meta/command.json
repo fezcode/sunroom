@@ -4,6 +4,14 @@
   "title": "Command",
   "description": "A searchable list of pages and actions, on its own or as a palette in a dialog.",
   "category": "navigation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["cmdk", "@phosphor-icons/react"],
   "registryDependencies": ["utils", "dialog", "kbd"],
   "files": ["ui/command.tsx"]

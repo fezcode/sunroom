@@ -4,6 +4,14 @@
   "title": "Badge",
   "description": "A round pill for status and labels in neutral, accent, the four app colours, danger, ink and light.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/badge.tsx"]

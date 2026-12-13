@@ -4,6 +4,14 @@
   "title": "Menubar",
   "description": "An app's row of menus, like File, Edit and View, that you can walk across with the arrow keys.",
   "category": "navigation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/menubar.tsx"]

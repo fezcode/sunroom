@@ -4,6 +4,14 @@
   "title": "Skeleton",
   "description": "A softly breathing placeholder for content that is still loading.",
   "category": "feedback",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/skeleton.tsx"]

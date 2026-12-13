@@ -4,6 +4,14 @@
   "title": "Checkbox",
   "description": "A rounded square that fills with the accent when checked, with an indeterminate state.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/checkbox.tsx"]

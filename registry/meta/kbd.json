@@ -4,6 +4,14 @@
   "title": "Kbd",
   "description": "Small key caps for keyboard shortcuts, alone or grouped into a combination.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/kbd.tsx"]

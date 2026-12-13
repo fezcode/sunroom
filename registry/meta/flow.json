@@ -4,6 +4,14 @@
   "title": "Flow",
   "description": "The slowly moving abstract colour field (WebGL) that Sunroom surfaces are known for, with a CSS fallback.",
   "category": "sunroom",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/flow.tsx"]

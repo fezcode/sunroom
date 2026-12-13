@@ -4,6 +4,14 @@
   "title": "Input",
   "description": "A single-line text field with an accent focus ring, an invalid state and a styled file picker.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/input.tsx"]

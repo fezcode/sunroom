@@ -4,6 +4,14 @@
   "title": "Empty",
   "description": "An empty state with a soft icon or abstract shapes, a display title, a line of copy and actions.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/empty.tsx"]

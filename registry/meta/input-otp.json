@@ -4,6 +4,14 @@
   "title": "Input OTP",
   "description": "A one-time code field with a square slot per character that types, pastes and autofills like a normal input.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["input-otp"],
   "registryDependencies": ["utils"],
   "files": ["ui/input-otp.tsx"]

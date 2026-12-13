@@ -4,6 +4,14 @@
   "title": "Navigation menu",
   "description": "A site header's row of chip links and triggers that open a panel of links under it.",
   "category": "navigation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/navigation-menu.tsx"]

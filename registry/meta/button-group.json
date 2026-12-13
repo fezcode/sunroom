@@ -4,6 +4,14 @@
   "title": "Button group",
   "description": "Joins related buttons into one piece with square inner corners and hairlines between them.",
   "category": "actions",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/button-group.tsx"]

@@ -4,21 +4,15 @@
   "title": "Inbox",
   "description": "A three-pane Drops inbox with folders, a searchable message list and a reading pane that collapses to one pane on phones.",
   "category": "blocks",
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": [
-    "avatar",
-    "button",
-    "button-group",
-    "input",
-    "label",
-    "mark",
-    "resizable",
-    "scroll-area",
-    "textarea",
-    "toggle-group",
-    "tooltip",
-    "typography",
-    "utils"
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
   ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["avatar", "button", "button-group", "input", "label", "mark", "resizable", "scroll-area", "textarea", "toggle-group", "tooltip", "typography", "utils"],
   "files": ["blocks/inbox.tsx"]
 }

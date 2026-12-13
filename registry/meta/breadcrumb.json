@@ -4,6 +4,14 @@
   "title": "Breadcrumb",
   "description": "A trail of links to the pages above the current one, with a caret between steps and an ellipsis for hidden ones.",
   "category": "navigation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/breadcrumb.tsx"]

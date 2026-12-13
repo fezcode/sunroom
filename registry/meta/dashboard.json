@@ -4,22 +4,15 @@
   "title": "Dashboard",
   "description": "An Urban Tasks app shell with a sidebar, search palette, notifications, stat tiles, charts, a task table and recent activity.",
   "category": "blocks",
-  "dependencies": ["recharts", "@phosphor-icons/react"],
-  "registryDependencies": [
-    "avatar",
-    "badge",
-    "breadcrumb",
-    "button",
-    "card",
-    "chart",
-    "command",
-    "data-table",
-    "item",
-    "kbd",
-    "mark",
-    "popover",
-    "sidebar",
-    "stat"
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
   ],
+  "dependencies": ["recharts", "@phosphor-icons/react"],
+  "registryDependencies": ["avatar", "badge", "breadcrumb", "button", "card", "chart", "command", "data-table", "item", "kbd", "mark", "popover", "sidebar", "stat"],
   "files": ["blocks/dashboard.tsx"]
 }

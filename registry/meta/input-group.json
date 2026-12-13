@@ -4,6 +4,14 @@
   "title": "Input group",
   "description": "An input or textarea with icons, text and small buttons attached inside the same rounded box.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["class-variance-authority"],
   "registryDependencies": ["utils", "button", "input", "textarea"],
   "files": ["ui/input-group.tsx"]

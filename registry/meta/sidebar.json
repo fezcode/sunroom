@@ -4,6 +4,19 @@
   "title": "Sidebar",
   "description": "An app-shell sidebar that collapses to an icon rail, remembers its state, toggles with Ctrl+B and becomes a sheet on phones.",
   "category": "navigation",
+  "version": "1.0.1",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-12",
+      "changes": ["Menu labels no longer cut off the bottoms of letters like g and y."]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils", "button", "separator", "sheet", "tooltip"],
   "files": ["ui/sidebar.tsx"]

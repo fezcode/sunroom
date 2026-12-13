@@ -4,11 +4,14 @@
 //    '@/lib/...' as registryDependencies, bare packages as dependencies;
 //  - nothing is declared that isn't used, and no registry dependency is missing
 //    or circular;
-//  - the built JSON matches the sources.
+//  - the built JSON matches the sources;
+//  - versions and changelogs are well formed, and changed items were bumped
+//    (scripts/versions.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadMeta } from './build-registry.mjs';
+import { checkVersions, hashItem, readBaseline, readLock } from './versions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const items = loadMeta();
@@ -93,6 +96,9 @@ for (const item of items) {
     if (built.files[i]?.content !== src) bad(item, `built ${rel} is stale (run npm run build:registry)`);
   });
 }
+
+// Versions.
+problems.push(...checkVersions(items, Object.fromEntries(items.map((i) => [i.name, hashItem(i, root)])), readBaseline(root), readLock(root)));
 
 if (problems.length) {
   console.error(`registry check: ${problems.length} problem(s)\n` + problems.map((p) => '  - ' + p).join('\n'));

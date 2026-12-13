@@ -4,6 +4,14 @@
   "title": "Hover card",
   "description": "A preview card that eases in when you rest the pointer on a link or focus it.",
   "category": "overlays",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/hover-card.tsx"]

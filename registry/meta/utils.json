@@ -4,6 +4,14 @@
   "title": "Utilities",
   "description": "The cn() helper every component uses to merge class names.",
   "category": "foundation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["clsx", "tailwind-merge"],
   "registryDependencies": [],
   "files": ["lib/utils.ts"]

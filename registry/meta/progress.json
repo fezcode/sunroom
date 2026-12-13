@@ -4,6 +4,14 @@
   "title": "Progress",
   "description": "A round accent bar that shows how far along something is, with an accessible value.",
   "category": "feedback",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/progress.tsx"]

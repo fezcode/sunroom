@@ -4,6 +4,14 @@
   "title": "Chart",
   "description": "Recharts in Sunroom colours with soft axes, a white tooltip and legend, and a hidden data table for screen readers.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["recharts"],
   "registryDependencies": ["utils"],
   "files": ["ui/chart.tsx"]

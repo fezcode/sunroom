@@ -4,6 +4,14 @@
   "title": "Form",
   "description": "React Hook Form fields built on Field, wiring each field's error to its control's aria attributes.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["react-hook-form"],
   "registryDependencies": ["utils", "field"],
   "files": ["ui/form.tsx"]

@@ -4,6 +4,14 @@
   "title": "Toggle group",
   "description": "A segmented control for one choice or several, in quiet and outline styles and two sizes.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/toggle-group.tsx"]

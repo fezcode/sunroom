@@ -4,6 +4,14 @@
   "title": "Scroll area",
   "description": "A scrolling box with slim, rounded scrollbars for vertical and horizontal content.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/scroll-area.tsx"]

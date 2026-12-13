@@ -4,6 +4,14 @@
   "title": "Sign up",
   "description": "An invitation acceptance flow in three steps: the invitation code, the account details with a password strength hint, and a done screen.",
   "category": "blocks",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["react-hook-form", "@hookform/resolvers", "zod", "@phosphor-icons/react"],
   "registryDependencies": ["utils", "button", "card", "empty", "flow", "form", "input", "input-otp", "mark", "progress"],
   "files": ["blocks/sign-up.tsx"]

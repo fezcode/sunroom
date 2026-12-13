@@ -4,6 +4,14 @@
   "title": "Avatar",
   "description": "A round picture with an initials fallback on a tint picked from the name, in three sizes, and an overlapping group.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/avatar.tsx"]

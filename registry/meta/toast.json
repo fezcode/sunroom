@@ -4,6 +4,14 @@
   "title": "Toast",
   "description": "Quiet notifications in the corner, shown with toast() from anywhere once a Toaster is on the page.",
   "category": "feedback",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/toast.tsx"]

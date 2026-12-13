@@ -4,6 +4,14 @@
   "title": "Window",
   "description": "A small white preview window with dots, rows and a when pill, for showing what an app does on a tile.",
   "category": "sunroom",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/window.tsx"]

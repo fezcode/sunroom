@@ -4,6 +4,14 @@
   "title": "Data table",
   "description": "A full table on TanStack Table with search, sortable headers, row selection, a column menu and pagination.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["@tanstack/react-table", "@phosphor-icons/react"],
   "registryDependencies": ["utils", "button", "checkbox", "dropdown-menu", "input", "table"],
   "files": ["ui/data-table.tsx"]

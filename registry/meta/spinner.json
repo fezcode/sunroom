@@ -4,6 +4,14 @@
   "title": "Spinner",
   "description": "A calm loading ring with a gap that turns slowly and announces itself as a status.",
   "category": "feedback",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/spinner.tsx"]

@@ -4,6 +4,14 @@
   "title": "Resizable",
   "description": "Panes split by a hairline you can drag or move with the arrow keys, with an optional round grip.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["react-resizable-panels", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/resizable.tsx"]

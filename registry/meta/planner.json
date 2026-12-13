@@ -4,23 +4,15 @@
   "title": "Planner",
   "description": "A day planner for Urban Tasks: a month calendar with busy days marked, the chosen day's schedule with tinted task cards and a now line, and an add-task dialog.",
   "category": "blocks",
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": [
-    "utils",
-    "badge",
-    "button",
-    "calendar",
-    "card",
-    "date-picker",
-    "dialog",
-    "field",
-    "input",
-    "input-group",
-    "label",
-    "mark",
-    "native-select",
-    "popover",
-    "select"
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
   ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["utils", "badge", "button", "calendar", "card", "date-picker", "dialog", "field", "input", "input-group", "label", "mark", "native-select", "popover", "select"],
   "files": ["blocks/planner.tsx"]
 }

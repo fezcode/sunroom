@@ -4,6 +4,14 @@
   "title": "Drawer",
   "description": "A panel that rises from the bottom of the screen with a grab handle, swipe to close and a focus trap.",
   "category": "overlays",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["vaul"],
   "registryDependencies": ["utils"],
   "files": ["ui/drawer.tsx"]

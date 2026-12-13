@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOCK_PATH, hashItem, nextLock, readBaseline } from './versions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = (process.env.REGISTRY_URL || 'http://localhost:5199').replace(/\/$/, '');
@@ -59,7 +60,7 @@ function build() {
       dependencies: item.dependencies,
       registryDependencies: item.registryDependencies.map((d) => `${base}/r/${d}.json`),
       files: item.files.map((rel) => fileEntry(item, rel)),
-      meta: { category: item.category },
+      meta: { category: item.category, version: item.version, changelog: item.changelog },
     };
     fs.writeFileSync(path.join(outDir, `${item.name}.json`), JSON.stringify(out, null, 2) + '\n');
   }
@@ -75,10 +76,14 @@ function build() {
       dependencies: i.dependencies,
       registryDependencies: i.registryDependencies,
       files: i.files.map((rel) => ({ path: `registry/${rel}`, type: TYPES[kindOf(rel)] })),
-      meta: { category: i.category },
+      meta: { category: i.category, version: i.version },
     })),
   };
   fs.writeFileSync(path.join(outDir, 'registry.json'), JSON.stringify(index, null, 2) + '\n');
+
+  // The versions lock: see scripts/versions.mjs.
+  const hashes = Object.fromEntries(items.map((i) => [i.name, hashItem(i, root)]));
+  fs.writeFileSync(path.join(root, LOCK_PATH), JSON.stringify(nextLock(items, hashes, readBaseline(root)), null, 2) + '\n');
   console.log(`registry: ${items.length} items -> ${path.relative(root, outDir)} (base ${base})`);
 }
 

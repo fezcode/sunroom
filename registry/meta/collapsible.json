@@ -4,6 +4,14 @@
   "title": "Collapsible",
   "description": "A section that opens and closes under its trigger, growing open calmly without measuring its height.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/collapsible.tsx"]

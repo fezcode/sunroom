@@ -4,6 +4,14 @@
   "title": "Chip",
   "description": "A round navigation or action pill that turns the accent tint when current, pressed or active, with a group wrapper.",
   "category": "actions",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/chip.tsx"]

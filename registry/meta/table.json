@@ -4,6 +4,14 @@
   "title": "Table",
   "description": "A semantic table on a white panel with quiet headers, hairline rows and a soft hover.",
   "category": "display",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/table.tsx"]

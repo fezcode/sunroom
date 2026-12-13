@@ -4,6 +4,14 @@
   "title": "Sunroom theme",
   "description": "Tokens, fonts, radii, motion and base styles for Tailwind v4. Import it after Tailwind.",
   "category": "foundation",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["@fontsource-variable/bricolage-grotesque", "@fontsource-variable/inter"],
   "registryDependencies": [],
   "files": ["styles/sunroom.css"]

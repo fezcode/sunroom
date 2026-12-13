@@ -4,6 +4,14 @@
   "title": "Label",
   "description": "A caption for a form control that dims when the control is disabled.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/label.tsx"]

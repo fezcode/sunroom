@@ -4,6 +4,14 @@
   "title": "Calendar",
   "description": "A month grid with round days for picking one date, several dates or a range.",
   "category": "forms",
+  "version": "1.0.0",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "changes": ["First release."]
+    }
+  ],
   "dependencies": ["react-day-picker", "@phosphor-icons/react"],
   "registryDependencies": ["utils"],
   "files": ["ui/calendar.tsx"]
