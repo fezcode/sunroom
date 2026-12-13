@@ -4,6 +4,7 @@
 //   sunroom init [--registry <url|dir>] [--yes] [--no-install]
 //   sunroom add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install]
 //   sunroom list
+//   sunroom outdated
 //
 // Components are copied as source you own. Imports are rewritten to your
 // project's "@/" alias if it has one, otherwise to relative paths.
@@ -290,6 +291,75 @@ async function add(cwd, args) {
   say(`${c.green('✓')} ${items.length} item(s) resolved, ${wrote} file(s) ${args['dry-run'] ? 'would change' : 'written'}.`);
 }
 
+/** Like a sort comparator for x.y.z versions; null when either isn't one. */
+function compareVersions(a, b) {
+  const re = /^(\d+)\.(\d+)\.(\d+)$/;
+  const pa = typeof a === 'string' && a.match(re);
+  const pb = typeof b === 'string' && b.match(re);
+  if (!pa || !pb) return null;
+  for (let i = 1; i <= 3; i++) if (+pa[i] !== +pb[i]) return +pa[i] - +pb[i];
+  return 0;
+}
+
+/** Read-only: which installed items have newer versions, what changed, and what you edited. */
+async function outdated(cwd) {
+  const cfg = loadConfig(cwd);
+  const rows = []; // { name, label, notes: string[], lines: string[], update: boolean }
+  if (cfg.installed && Object.keys(cfg.installed).length) {
+    for (const [name, rec] of Object.entries(cfg.installed)) {
+      const item = await readRegistry(cfg.registry, name);
+      if (!item) {
+        rows.push({ name, label: 'not in the registry any more', notes: [], lines: [], update: false });
+        continue;
+      }
+      const notes = [];
+      for (const [target, hash] of Object.entries(rec.files || {})) {
+        const abs = path.join(cwd, target);
+        if (!fs.existsSync(abs)) notes.push(`missing ${target}`);
+        else if (hashText(fs.readFileSync(abs, 'utf8')) !== hash && !notes.includes('edited')) notes.push('edited');
+      }
+      const latest = item.meta?.version;
+      const order = compareVersions(latest, rec.version);
+      if (!latest || (order === null && rec.version)) {
+        rows.push({ name, label: 'no version information in the registry', notes, lines: [], update: false });
+      } else if (!rec.version || order > 0) {
+        const lines = (item.meta.changelog || [])
+          .filter((e) => !rec.version || compareVersions(e.version, rec.version) > 0)
+          .flatMap((e) => (e.changes || []).map((ch) => `${e.version}: ${ch}`));
+        rows.push({ name, label: `${rec.version ?? 'version unknown'} -> ${latest}`, notes, lines, update: true });
+      } else if (notes.some((n) => n.startsWith('missing'))) {
+        rows.push({ name, label: `${latest}`, notes, lines: [], update: true });
+      }
+    }
+  } else {
+    // Installed before sunroom kept a record: compare the files that are there.
+    const index = await readRegistry(cfg.registry, 'registry');
+    if (!index) fail(`no registry index at ${cfg.registry}`);
+    for (const entry of index.items) {
+      if (!entry.files.every((file) => fs.existsSync(path.join(cwd, targetFor(cfg, file))))) continue;
+      const item = await readRegistry(cfg.registry, entry.name);
+      if (!item) continue;
+      if (item.files.some((file) => planFile(cfg, file, cwd).action !== 'same')) {
+        rows.push({ name: item.name, label: `version unknown, differs from latest ${item.meta?.version ?? ''}`.trim(), notes: [], lines: [], update: false });
+      }
+    }
+  }
+
+  if (!rows.length) {
+    say(`${c.green('✓')} Everything is up to date (${Object.keys(cfg.installed || {}).length} items).`);
+    return;
+  }
+  for (const r of rows) {
+    say(`  ${c.bold(r.name.padEnd(16))} ${r.label}${r.notes.length ? c.yellow(`  (${r.notes.join(', ')})`) : ''}`);
+    for (const l of r.lines) say(c.dim(`      ${l}`));
+  }
+  const updatable = rows.filter((r) => r.update).map((r) => r.name);
+  if (updatable.length) say(`\nUpdate with: ${c.bold(`sunroom add ${updatable.join(' ')}`)}`);
+  if (rows.some((r) => r.notes.includes('edited') || r.label.startsWith('version unknown')))
+    say(c.dim('Files you changed are skipped by add. Compare with "sunroom add <name> --diff", then replace with --overwrite.'));
+  process.exitCode = 1;
+}
+
 async function list(cwd) {
   const file = path.join(cwd, CONFIG);
   const registry = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).registry : DEFAULT_REGISTRY;
@@ -311,10 +381,12 @@ const help = `sunroom: Sunroom components, copied into your project.
   sunroom init [--registry <url|dir>] [--yes]   set up the theme and helpers
   sunroom add <name...> | --all [--blocks]      copy components (and blocks) in
        [--overwrite] [--dry-run] [--no-install]
-  sunroom list                                  show what's available`;
+  sunroom list                                  show what's available
+  sunroom outdated                              installed items with newer versions`;
 
 if (cmd === 'init') await init(cwd, args);
 else if (cmd === 'add') await add(cwd, args);
 else if (cmd === 'list') await list(cwd);
+else if (cmd === 'outdated') await outdated(cwd);
 else if (!cmd || args.help || cmd === 'help') say(help);
 else fail(`unknown command "${cmd}".\n\n${help}`);

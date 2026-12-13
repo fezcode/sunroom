@@ -208,3 +208,70 @@ describe('sunroom CLI versions', () => {
     expect(r.stdout).toMatch(/sidebar\s.*1\.0\.1/);
   });
 });
+
+describe('sunroom outdated', () => {
+  const outdated = (dir: string) => {
+    const before = fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8');
+    const r = run(dir, 'outdated');
+    // outdated never writes.
+    expect(fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8')).toBe(before);
+    return r;
+  };
+
+  it('lists newer versions with what changed', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    const r = outdated(dir);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('1.0.1 -> 1.0.2');
+    expect(r.out).toContain('Wider rail.');
+    expect(r.out).toContain('sunroom add sidebar');
+    expect(r.out).not.toContain('edited');
+  });
+
+  it('marks edited copies', () => {
+    const dir = installedThenMoved(registryCopy(bumpSidebar));
+    fs.appendFileSync(path.join(dir, SIDEBAR), '// mine\n');
+    expect(outdated(dir).out).toContain('edited');
+  });
+
+  it('is quiet and exits 0 when current', () => {
+    const dir = installedThenMoved(registry);
+    const r = outdated(dir);
+    expect(r.code, r.out).toBe(0);
+    expect(r.out).toContain('up to date');
+  });
+
+  it('reports missing files and removed items', () => {
+    const dir = installedThenMoved(registry);
+    fs.rmSync(path.join(dir, SIDEBAR));
+    const cfg = readCfg(dir);
+    cfg.installed.ghost = { version: '1.0.0', files: {} };
+    writeCfg(dir, cfg);
+    const r = outdated(dir);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('missing');
+    expect(r.out).toMatch(/ghost.*not in the registry/);
+  });
+
+  it('copes with a registry without versions', () => {
+    const next = registryCopy((d) => {
+      const file = path.join(d, 'sidebar.json');
+      const item = JSON.parse(fs.readFileSync(file, 'utf8'));
+      delete item.meta.version;
+      fs.writeFileSync(file, JSON.stringify(item));
+    });
+    expect(outdated(installedThenMoved(next)).out).toMatch(/sidebar.*no version information/);
+  });
+
+  it('handles projects from before versions', () => {
+    const dir = installedThenMoved(registry);
+    const cfg = readCfg(dir);
+    delete cfg.installed;
+    writeCfg(dir, cfg);
+    fs.appendFileSync(path.join(dir, 'src/components/ui/button.tsx'), '// mine\n');
+    const r = outdated(dir);
+    expect(r.out).toMatch(/button.*version unknown/);
+    expect(r.out).not.toMatch(/sidebar.*version unknown/);
+    expect(r.code).toBe(1);
+  });
+});
