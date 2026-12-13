@@ -1,0 +1,2 @@
+# Written by scripts/build-registry.mjs with LF endings; keep the checkout the same so builds leave it clean.
+registry/versions.lock.json text eol=lf
