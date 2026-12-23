@@ -45,6 +45,11 @@ export default function ShapesDemo() {
         <h3 className="text-[32px] leading-none">More soon</h3>
         <p className="text-soft">Blobs for anything that has no shape of its own yet.</p>
       </article>
+      <article className="relative isolate flex min-h-64 flex-col items-center justify-center gap-2 overflow-hidden rounded-tile bg-blue-tint p-8 text-center [--tile-tone:var(--blue)] sm:col-span-2">
+        <Shapes kind="rings" />
+        <h3 className="text-[40px] leading-none">Put files here</h3>
+        <p className="text-ink/80">Rings go around words in the middle.</p>
+      </article>
     </div>
   );
 }

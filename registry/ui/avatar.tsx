@@ -14,6 +14,7 @@ const AVATAR_TONES = {
   sage: 'bg-sage-tint text-sage-ink',
   brass: 'bg-brass-tint text-brass-ink',
   indigo: 'bg-indigo-tint text-indigo-ink',
+  blue: 'bg-blue-tint text-blue-ink',
 } as const;
 
 type AvatarTone = keyof typeof AVATAR_TONES;

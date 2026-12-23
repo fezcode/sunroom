@@ -2,10 +2,15 @@
   "name": "badge",
   "type": "ui",
   "title": "Badge",
-  "description": "A round pill for status and labels in neutral, accent, the four app colours, danger, ink and light.",
+  "description": "A round pill for status and labels in neutral, accent, the five app colours, danger, ink and light.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "changes": ["New blue variant."]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

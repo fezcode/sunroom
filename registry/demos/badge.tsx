@@ -14,6 +14,7 @@ export default function BadgeDemo() {
         <Badge variant="sage">Drops</Badge>
         <Badge variant="brass">Daybranch</Badge>
         <Badge variant="indigo">Cogas</Badge>
+        <Badge variant="blue">CDN</Badge>
         <Badge variant="danger">Upload failed</Badge>
         <Badge variant="ink">New</Badge>
       </div>

@@ -197,7 +197,7 @@ export function IntroductionPage() {
       <Section id="principles" title="Principles">
         <ul className="grid gap-3 sm:grid-cols-2">
           {[
-            ['One colour per app', 'Terracotta, sage, brass and indigo, each with a tint. Set data-accent on any element and everything inside follows.'],
+            ['One colour per app', 'Terracotta, sage, brass, indigo and blue, each with a tint. Set data-accent on any element and everything inside follows.'],
             ['Rounded and soft', '32px tiles, 20px cards, 14px controls, round chips. Generous padding and quiet hierarchy.'],
             ['Calm motion', 'Slow loops and eased transitions that never carry meaning on their own, and stop entirely under reduced motion.'],
             ['Accessible by default', 'Real buttons, labels and focus. Every component is tested with axe and keyboard interaction.'],
@@ -291,6 +291,7 @@ const TONES = [
   ['sage', 'Drops', 'bg-sage', 'bg-sage-tint'],
   ['brass', 'Daybranch', 'bg-brass-deep', 'bg-brass-tint'],
   ['indigo', 'Cogas', 'bg-indigo', 'bg-indigo-tint'],
+  ['blue', 'CDN', 'bg-blue', 'bg-blue-tint'],
 ] as const;
 
 export function ThemingPage() {
@@ -310,7 +311,7 @@ export function ThemingPage() {
           ))}
         </div>
         <P>Each app owns one colour: a strong tone, a tint of it, and a readable ink for text on the tint.</P>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {TONES.map(([name, app, tone, tint]) => (
             <div key={name} className={cn('flex flex-col gap-3 rounded-card p-4', tint)}>
               <span className={cn('size-8 rounded-full', tone)} />

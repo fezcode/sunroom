@@ -30,7 +30,7 @@ copied into projects as source by the `sunroom` CLI (or `npx shadcn add <url>`).
   - Surfaces: `bg-paper` (page), `bg-panel` (white cards, menus, dialogs), `bg-sunken`, `bg-wash` / `bg-wash-strong` (chips, quiet controls, hover).
   - Text: `text-ink`, `text-soft` (secondary), `text-on-ink` (on ink/accent).
   - Lines: `border-line`, or `shadow-[inset_0_0_0_1.5px_var(--line)]` for outlined controls.
-  - App colours: `terra`, `sage`, `brass`/`brass-deep`, `indigo`, each with `-tint` and `-ink` (text on tint). `danger`, `danger-tint`, `danger-ink` for errors only.
+  - App colours: `terra`, `sage`, `brass`/`brass-deep`, `indigo`, `blue`, each with `-tint` and `-ink` (text on tint). `danger`, `danger-tint`, `danger-ink` for errors only.
   - Accent (follows `data-accent` on an ancestor, sage by default): `bg-accent`, `bg-accent-tint`, `text-accent-ink`. Use accent for "on/selected/active" states.
   - Radii: `rounded-tile` (32px: tiles, dialogs), `rounded-card` (20px: cards, popovers, menus), `rounded-control` (14px: buttons, inputs), `rounded-small` (10px: small buttons, menu items), `rounded-full` (chips, pills, switches).
   - Type: `font-display` + `tracking-display` + `font-bold` for titles; Inter (`font-sans`) for everything else. No monospace labels, no all-caps, sentence case.

@@ -25,6 +25,7 @@ const badgeVariants = cva(
         sage: 'bg-sage-tint text-sage-ink',
         brass: 'bg-brass-tint text-brass-ink',
         indigo: 'bg-indigo-tint text-indigo-ink',
+        blue: 'bg-blue-tint text-blue-ink',
         danger: 'bg-danger-tint text-danger-ink',
         ink: 'bg-ink text-on-ink',
         light: 'bg-panel/70 text-ink',

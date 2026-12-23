@@ -18,6 +18,7 @@ const PALETTES = {
   terra: ['#f7dfd3', '#fbf1e2', '#f0b89c', '#f2d9a0'],
   brass: ['#f8ecd0', '#fbf4e6', '#efd39a', '#f6d2c0'],
   indigo: ['#e2e4fa', '#f4f4fd', '#b9bff0', '#f6d2c0'],
+  blue: ['#d9e8f7', '#f1f7fc', '#a5cbee', '#f2d9a0'],
   ink: ['#16130f', '#3a2a22', '#274436', '#c96442'],
 } as const;
 

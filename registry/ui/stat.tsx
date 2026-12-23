@@ -19,6 +19,7 @@ const statVariants = cva('flex flex-col gap-2 rounded-card p-6 text-ink', {
       sage: 'bg-sage-tint',
       brass: 'bg-brass-tint',
       indigo: 'bg-indigo-tint',
+      blue: 'bg-blue-tint',
     },
   },
   defaultVariants: { tone: 'panel' },

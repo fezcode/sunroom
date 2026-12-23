@@ -4,8 +4,13 @@
   "title": "Alert",
   "description": "An inline notice on a soft tint with a title, a description and an optional icon.",
   "category": "feedback",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "changes": ["New blue variant."]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

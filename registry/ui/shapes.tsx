@@ -14,10 +14,10 @@ import { cn } from '@/lib/utils';
  * lives in the theme (sunroom.css), so it works under a strict CSP.
  */
 
-type ShapesKind = 'orbit' | 'drops' | 'branch' | 'blobs';
+type ShapesKind = 'orbit' | 'drops' | 'branch' | 'blobs' | 'rings';
 
 /** Each kind's picture, drawn for the top-right of a tile. */
-const KINDS: Record<ShapesKind, { viewBox: string; body: React.ReactNode }> = {
+const KINDS: Record<ShapesKind, { viewBox: string; align?: string; body: React.ReactNode }> = {
   orbit: {
     viewBox: '0 0 640 460',
     body: (
@@ -69,6 +69,16 @@ const KINDS: Record<ShapesKind, { viewBox: string; body: React.ReactNode }> = {
       </>
     ),
   },
+  rings: {
+    viewBox: '0 0 640 300',
+    align: 'xMidYMid',
+    body: (
+      <>
+        <circle className="s-ring s-spin" cx="320" cy="150" r="128" />
+        <circle className="s-ring s-spin s-back" cx="320" cy="150" r="196" />
+      </>
+    ),
+  },
 };
 
 function Shapes({
@@ -76,16 +86,16 @@ function Shapes({
   className,
   ...props
 }: Omit<React.ComponentProps<'svg'>, 'children'> & {
-  /** orbit (tasks), drops (files), branch (Daybranch) or blobs (anything). */
+  /** orbit (tasks), drops (files), branch (Daybranch), rings (around centred text) or blobs (anything). */
   kind?: ShapesKind;
 }) {
-  const { viewBox, body } = KINDS[kind];
+  const { viewBox, align = 'xMaxYMin', body } = KINDS[kind];
   return (
     <svg
       data-slot="shapes"
       data-kind={kind}
       viewBox={viewBox}
-      preserveAspectRatio="xMaxYMin slice"
+      preserveAspectRatio={`${align} slice`}
       aria-hidden="true"
       focusable="false"
       className={cn(

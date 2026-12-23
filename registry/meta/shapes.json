@@ -2,10 +2,15 @@
   "name": "shapes",
   "type": "ui",
   "title": "Shapes",
-  "description": "The decorative SVG layer behind a tile: orbiting rings, falling drops, a branching line or floating blobs, slow and still under reduced motion.",
+  "description": "The decorative SVG layer behind a tile: orbiting rings, falling drops, a branching line, rings around centred text or floating blobs, slow and still under reduced motion.",
   "category": "sunroom",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "changes": ["New rings kind: two dashed rings around centred text."]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

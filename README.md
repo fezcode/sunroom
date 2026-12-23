@@ -6,7 +6,7 @@ project as source you own, not installed as a dependency.
 
 - React 19, TypeScript, Tailwind CSS v4, accessible primitives from Radix, icons from Phosphor.
 - The Sunroom tokens as Tailwind theme values: paper and ink, one colour per app (terracotta,
-  sage, brass, indigo) with a tint and readable text on it, Bricolage Grotesque and Inter,
+  sage, brass, indigo, blue) with a tint and readable text on it, Bricolage Grotesque and Inter,
   32/20/14px radii, slow eased motion that stops under `prefers-reduced-motion`.
 - Sunroom's signature pieces: the moving colour field (`Flow`), app tiles, drifting shapes,
   preview windows, the marquee strip and the morphing mark.

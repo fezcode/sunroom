@@ -38,6 +38,9 @@
   --indigo: #4a54c9;
   --indigo-tint: #e2e4fa;
   --indigo-ink: #2f3693;
+  --blue: #2470b8;
+  --blue-tint: #d9e8f7;
+  --blue-ink: #174a7e;
   --danger: #b3261e;
   --danger-tint: #f9dedc;
   --danger-ink: #8c1d18;
@@ -68,6 +71,11 @@
   --accent-tint: var(--indigo-tint);
   --accent-ink: var(--indigo-ink);
 }
+[data-accent="blue"] {
+  --accent: var(--blue);
+  --accent-tint: var(--blue-tint);
+  --accent-ink: var(--blue-ink);
+}
 
 @theme inline {
   --color-paper: var(--paper);
@@ -94,6 +102,9 @@
   --color-indigo: var(--indigo);
   --color-indigo-tint: var(--indigo-tint);
   --color-indigo-ink: var(--indigo-ink);
+  --color-blue: var(--blue);
+  --color-blue-tint: var(--blue-tint);
+  --color-blue-ink: var(--blue-ink);
   --color-danger: var(--danger);
   --color-danger-tint: var(--danger-tint);
   --color-danger-ink: var(--danger-ink);

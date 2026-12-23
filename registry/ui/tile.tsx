@@ -26,6 +26,7 @@ const tileVariants = cva(
         sage: '[--tile-tint:var(--sage-tint)] [--tile-tone:var(--sage)] [--tile-ink:var(--sage-ink)]',
         brass: '[--tile-tint:var(--brass-tint)] [--tile-tone:var(--brass-deep)] [--tile-ink:var(--brass-ink)]',
         indigo: '[--tile-tint:var(--indigo-tint)] [--tile-tone:var(--indigo)] [--tile-ink:var(--indigo-ink)]',
+        blue: '[--tile-tint:var(--blue-tint)] [--tile-tone:var(--blue)] [--tile-ink:var(--blue-ink)]',
         neutral: '[--tile-tint:var(--sunken)] [--tile-tone:var(--soft)] [--tile-ink:var(--ink)]',
       },
     },

@@ -4,8 +4,13 @@
   "title": "Avatar",
   "description": "A round picture with an initials fallback on a tint picked from the name, in three sizes, and an overlapping group.",
   "category": "display",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "changes": ["New blue tone. Tones picked from a name stay as they were."]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

@@ -17,6 +17,7 @@ const alertVariants = cva('flex w-full items-start gap-3.5 rounded-card p-5 text
       sage: 'bg-sage-tint text-sage-ink',
       brass: 'bg-brass-tint text-brass-ink',
       indigo: 'bg-indigo-tint text-indigo-ink',
+      blue: 'bg-blue-tint text-blue-ink',
       danger: 'bg-danger-tint text-danger-ink',
     },
   },

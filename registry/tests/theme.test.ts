@@ -7,9 +7,9 @@ const css = fs.readFileSync(path.resolve(__dirname, '../styles/sunroom.css'), 'u
 
 describe('sunroom.css', () => {
   it('defines the Sunroom tokens and accents', () => {
-    for (const token of ['--paper: #faf9f6', '--ink: #16130f', '--terra: #c96442', '--sage: #3f7a5c', '--brass: #e3b65b', '--indigo: #4a54c9'])
+    for (const token of ['--paper: #faf9f6', '--ink: #16130f', '--terra: #c96442', '--sage: #3f7a5c', '--brass: #e3b65b', '--indigo: #4a54c9', '--blue: #2470b8'])
       expect(css).toContain(token);
-    for (const accent of ['terra', 'sage', 'brass', 'indigo']) expect(css).toContain(`[data-accent="${accent}"]`);
+    for (const accent of ['terra', 'sage', 'brass', 'indigo', 'blue']) expect(css).toContain(`[data-accent="${accent}"]`);
   });
 
   it('defines every keyframe the components use', () => {

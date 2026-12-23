@@ -4,8 +4,13 @@
   "title": "Progress",
   "description": "A round accent bar that shows how far along something is, with an accessible value.",
   "category": "feedback",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "changes": ["New blue tone."]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-13",

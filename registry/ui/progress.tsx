@@ -15,6 +15,7 @@ const progressTones = {
   sage: 'bg-sage',
   brass: 'bg-brass',
   indigo: 'bg-indigo',
+  blue: 'bg-blue',
   danger: 'bg-danger',
   ink: 'bg-ink',
 } as const;

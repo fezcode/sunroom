@@ -3,7 +3,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Flow, type FlowPalette } from '@/components/ui/flow';
 
-const palettes: FlowPalette[] = ['hero', 'sage', 'terra', 'brass', 'indigo', 'ink'];
+const palettes: FlowPalette[] = ['hero', 'sage', 'terra', 'brass', 'indigo', 'blue', 'ink'];
 
 export default function FlowDemo() {
   const [palette, setPalette] = React.useState<FlowPalette>('hero');
