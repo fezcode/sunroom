@@ -24,6 +24,9 @@ const PALETTES = {
 
 type FlowPalette = keyof typeof PALETTES;
 
+/** Four colours as #rrggbb: the ground, its second tone, the wash over them, and the glow. */
+type FlowColors = readonly [string, string, string, string];
+
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FRAG = `
 precision mediump float;
@@ -48,9 +51,8 @@ void main(){
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
-/** The CSS fallback: the same palette as soft radial washes. */
-function fallback(palette: FlowPalette): React.CSSProperties {
-  const [base, a, b, c] = PALETTES[palette];
+/** The CSS fallback: the same colours as soft radial washes. */
+function fallback([base, a, b, c]: FlowColors): React.CSSProperties {
   return {
     background: `radial-gradient(120% 90% at 15% 10%, ${a}, transparent 60%), radial-gradient(90% 80% at 90% 30%, ${b}, transparent 65%), radial-gradient(80% 90% at 55% 100%, ${c}, transparent 60%), ${base}`,
   };
@@ -64,8 +66,8 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-/** Paints the field into `canvas`; returns a cleanup function, or null without WebGL. */
-function paint(host: HTMLElement, canvas: HTMLCanvasElement, palette: FlowPalette, surging: React.RefObject<boolean>) {
+/** Paints the field into `canvas`; returns how to recolour and how to stop it, or null without WebGL. */
+function paint(host: HTMLElement, canvas: HTMLCanvasElement, colors: FlowColors, surging: React.RefObject<boolean>) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (!gl) return null;
   const vs = compile(gl, gl.VERTEX_SHADER, VERT);
@@ -83,7 +85,10 @@ function paint(host: HTMLElement, canvas: HTMLCanvasElement, palette: FlowPalett
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  PALETTES[palette].forEach((hex, i) => gl.uniform3fv(u('c' + i), rgb(hex)));
+  let goal = colors.map(rgb);
+  let shown = goal;
+  const pour = () => shown.forEach((c, i) => gl.uniform3fv(u('c' + i), c));
+  pour();
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The field is soft, so it is drawn small and stretched: cheap on any GPU.
@@ -110,6 +115,13 @@ function paint(host: HTMLElement, canvas: HTMLCanvasElement, palette: FlowPalett
   let boost = 0;
   const offset = Math.random() * 100;
   const draw = (now: number) => {
+    if (shown !== goal) {
+      // New colours seep in over about a second; a field that stands still takes them at once.
+      const near = shown.map((c, i) => c.map((v, j) => v + ((goal[i]?.[j] ?? v) - v) * 0.06));
+      const there = !running || near.every((c, i) => c.every((v, j) => Math.abs(v - (goal[i]?.[j] ?? v)) < 0.002));
+      shown = there ? goal : near;
+      pour();
+    }
     mx += (tx - mx) * 0.04;
     my += (ty - my) * 0.04;
     boost += ((surging.current ? 1 : 0) - boost) * 0.06;
@@ -153,26 +165,35 @@ function paint(host: HTMLElement, canvas: HTMLCanvasElement, palette: FlowPalett
   document.addEventListener('visibilitychange', sync);
   sync();
 
-  return () => {
-    cancelAnimationFrame(raf);
-    ro.disconnect();
-    io.disconnect();
-    host.removeEventListener('pointermove', onMove);
-    document.removeEventListener('visibilitychange', sync);
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return {
+    recolour: (next: FlowColors) => {
+      goal = next.map(rgb);
+      if (!running) draw(performance.now());
+    },
+    stop: () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      host.removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', sync);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    },
   };
 }
 
 function Flow({
   palette = 'hero',
+  colors,
   surging = false,
   className,
   style,
   children,
   ...props
 }: React.ComponentProps<'div'> & {
-  /** The colours that drift through the field. */
+  /** The colours that drift through the field: one of the ready sets. */
   palette?: FlowPalette;
+  /** Four colours of your own (#rrggbb) in place of a palette. Keep them light if ink text lies on them. */
+  colors?: FlowColors;
   /** Intensify the field, e.g. while a file is held over a drop zone. */
   surging?: boolean;
 }) {
@@ -180,6 +201,11 @@ function Flow({
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const surgingRef = React.useRef(surging);
   const [live, setLive] = React.useState(false);
+  const field: FlowColors = colors ?? PALETTES[palette];
+  // The colours as one text: a new array of the same colours is no change.
+  const mix = field.join(' ');
+  const mixRef = React.useRef(mix);
+  const painted = React.useRef<ReturnType<typeof paint>>(null);
 
   React.useEffect(() => {
     surgingRef.current = surging;
@@ -189,27 +215,33 @@ function Flow({
     const host = hostRef.current;
     const canvas = canvasRef.current;
     if (!host || !canvas) return;
-    let stop: (() => void) | null = null;
     try {
-      stop = paint(host, canvas, palette, surgingRef);
+      painted.current = paint(host, canvas, mixRef.current.split(' ') as unknown as FlowColors, surgingRef);
     } catch {
-      stop = null; // the CSS gradient stays
+      painted.current = null; // the CSS gradient stays
     }
-    setLive(Boolean(stop));
+    setLive(Boolean(painted.current));
     return () => {
-      stop?.();
+      painted.current?.stop();
+      painted.current = null;
       setLive(false);
     };
-  }, [palette]);
+  }, []);
+
+  React.useEffect(() => {
+    if (mixRef.current === mix) return;
+    mixRef.current = mix;
+    painted.current?.recolour(mix.split(' ') as unknown as FlowColors);
+  }, [mix]);
 
   return (
     <div
       ref={hostRef}
       data-slot="flow"
-      data-palette={palette}
+      data-palette={colors ? 'custom' : palette}
       data-live={live || undefined}
       className={cn('relative isolate overflow-hidden', className)}
-      style={{ ...fallback(palette), ...style }}
+      style={{ ...fallback(field), ...style }}
       {...props}
     >
       <canvas
@@ -225,4 +257,4 @@ function Flow({
   );
 }
 
-export { Flow, PALETTES as flowPalettes, type FlowPalette };
+export { Flow, PALETTES as flowPalettes, type FlowColors, type FlowPalette };

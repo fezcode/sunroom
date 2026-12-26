@@ -4,8 +4,16 @@
   "title": "Flow",
   "description": "The slowly moving abstract colour field (WebGL) that Sunroom surfaces are known for, with a CSS fallback.",
   "category": "sunroom",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "changes": [
+        "New colors prop: four colours of your own in place of a palette.",
+        "A new palette or new colours seep into the running field."
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-23",

@@ -18,6 +18,15 @@ describe('Flow', () => {
     expect(host.style.background).toContain('radial-gradient');
   });
 
+  it('takes four colours of its own, and new ones later', () => {
+    const { container, rerender } = render(<Flow colors={['#102030', '#ffffff', '#aabbcc', '#ddeeff']} />);
+    const host = container.querySelector<HTMLElement>('[data-slot=flow]')!;
+    expect(host).toHaveAttribute('data-palette', 'custom');
+    expect(host.style.background).toContain('rgb(16, 32, 48)');
+    rerender(<Flow colors={['#405060', '#ffffff', '#aabbcc', '#ddeeff']} />);
+    expect(host.style.background).toContain('rgb(64, 80, 96)');
+  });
+
   it('hides the canvas from assistive technology', () => {
     const { container } = render(<Flow />);
     expect(container.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
